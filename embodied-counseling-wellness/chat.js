@@ -21,7 +21,7 @@
   var CONTACT = "<a href='contact.html'>contact form</a>";
   var PHONE = "<a href='tel:+13027971233'>302-797-1233</a>";
 
-  var GREETING = "Hi, I'm the <strong>ECW assistant</strong>. I can explain our services, help you choose where to start, or point you to booking. Please don't share health details here.";
+  var GREETING = "Hi, I'm the <strong>Embodied</strong> assistant. I can explain our services, help you choose where to start, or point you to booking. Please don't share health details here.";
   var DEFAULT_CHIPS = ["Help me choose", "How do I book?", "What is craniosacral?", "Do you offer virtual?"];
   var FALLBACK = "I may not have that one. I can help with <strong>services</strong>, <strong>choosing where to start</strong>, <strong>booking</strong>, or <strong>contacting the office</strong>. For anything specific, the office is happy to help at " + PHONE + " or via the " + CONTACT + ".";
 
@@ -96,7 +96,7 @@
   var css = "" +
     "#ecw-chat{position:fixed;right:20px;bottom:20px;z-index:60;font-family:'PT Serif',Georgia,serif}" +
     "#ecw-launch{display:flex;align-items:center;gap:10px;background:#2F241B;color:#FBF7EF;border:0;border-radius:999px;padding:14px 20px 14px 16px;font:inherit;font-size:15px;cursor:pointer;box-shadow:0 10px 30px rgba(35,27,24,.28)}" +
-    "#ecw-launch .dot{width:26px;height:26px;border-radius:50%;background:conic-gradient(#E7B9AE,#B9D3E0,#BFD6B4,#E7B9AE);flex:none}" +
+    "#ecw-launch .mark{width:30px;height:30px;border-radius:50%;background:#fff;padding:3px;flex:none;object-fit:contain}" +
     "#ecw-chat.open #ecw-launch{display:none}" +
     "#ecw-launch{animation:ecwNudge 1.2s ease 4s 1 both;transition:transform .2s ease,box-shadow .2s ease}#ecw-launch:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(35,27,24,.34)}" +
     "@keyframes ecwNudge{0%,100%{transform:none}30%{transform:translateY(-6px)}55%{transform:translateY(0)}75%{transform:translateY(-3px)}}" +
@@ -105,11 +105,13 @@
     "@media (prefers-reduced-motion:reduce){#ecw-launch,#ecw-chat.open .ecw-panel,.ecw-msg,.ecw-chip{animation:none}}" +
     ".ecw-panel{display:none;width:380px;max-width:calc(100vw - 24px);height:560px;max-height:calc(100vh - 40px);background:#FBF7EF;border:1px solid #E4D9C8;border-radius:22px;box-shadow:0 24px 60px rgba(35,27,24,.3);overflow:hidden;flex-direction:column}" +
     "#ecw-chat.open .ecw-panel{display:flex}" +
-    ".ecw-head{display:flex;align-items:center;gap:12px;padding:14px 16px;background:#2F241B;color:#FBF7EF}" +
-    ".ecw-head b{font-family:Marcellus,Georgia,serif;font-weight:400;font-size:17px;display:block}" +
-    ".ecw-head small{color:#D8CBB7;font-size:12px}" +
-    ".ecw-badge{font-size:10px;letter-spacing:.08em;text-transform:uppercase;background:#7E8F78;color:#fff;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:2px;font-family:'PT Serif',serif}" +
-    ".ecw-close{margin-left:auto;background:none;border:0;color:#FBF7EF;font-size:22px;cursor:pointer;line-height:1;padding:4px 8px}" +
+    ".ecw-head{display:flex;align-items:center;gap:14px;padding:12px 12px 12px 16px;background:#fff;color:#231B18;border-bottom:1px solid #EFE6D8;box-shadow:inset 0 3px 0 #2F241B}" +
+    ".ecw-logo{height:38px;width:auto;flex:none}" +
+    ".ecw-id{border-left:1px solid #E4D9C8;padding-left:14px;min-width:0}" +
+    ".ecw-head b{font-family:Marcellus,Georgia,serif;font-weight:400;font-size:16px;display:flex;align-items:center;gap:6px;white-space:nowrap}" +
+    ".ecw-head small{color:#6B5F57;font-size:12px;display:block;white-space:nowrap}" +
+    ".ecw-badge{font-size:10px;letter-spacing:.08em;text-transform:uppercase;background:#7E8F78;color:#fff;border-radius:999px;padding:2px 8px;font-family:'PT Serif',serif}" +
+    ".ecw-close{margin-left:auto;background:none;border:0;color:#231B18;font-size:24px;cursor:pointer;line-height:1;padding:6px 10px;border-radius:10px;transition:background .2s ease}.ecw-close:hover{background:#F7EEE0}" +
     ".ecw-log{flex:1;overflow-y:auto;padding:16px 16px 20px;display:flex;flex-direction:column;gap:10px;position:relative;scroll-behavior:smooth;min-height:0}" +
     ".ecw-msg{max-width:86%;padding:10px 14px;border-radius:16px;font-size:14.5px;line-height:1.5}" +
     ".ecw-bot{background:#fff;border:1px solid #E4D9C8;border-bottom-left-radius:6px;align-self:flex-start}" +
@@ -137,9 +139,9 @@
   var root = document.createElement("div");
   root.id = "ecw-chat";
   root.innerHTML =
-    "<button id='ecw-launch' type='button' aria-expanded='false' aria-controls='ecw-panel'><span class='dot' aria-hidden='true'></span><span class='lbl'>Questions? Ask us</span></button>" +
-    "<div class='ecw-panel' id='ecw-panel' role='dialog' aria-label='ECW assistant'>" +
-      "<div class='ecw-head'><span class='dot' style='width:30px;height:30px;border-radius:50%;background:conic-gradient(#E7B9AE,#B9D3E0,#BFD6B4,#E7B9AE)'></span><div><b>ECW assistant <span class='ecw-badge'>AI demo</span></b><small>Services, booking &amp; general questions</small></div><button class='ecw-close' type='button' aria-label='Close chat'>×</button></div>" +
+    "<button id='ecw-launch' type='button' aria-expanded='false' aria-controls='ecw-panel'><img class='mark' src='assets/mark.png' alt='' aria-hidden='true' /><span class='lbl'>Questions? Ask us</span></button>" +
+    "<div class='ecw-panel' id='ecw-panel' role='dialog' aria-label='Embodied Counseling and Wellness assistant'>" +
+      "<div class='ecw-head'><img class='ecw-logo' src='assets/logo.png' alt='Embodied Counseling and Wellness' /><div class='ecw-id'><b>Assistant <span class='ecw-badge'>AI demo</span></b><small>Services, booking &amp; questions</small></div><button class='ecw-close' type='button' aria-label='Close chat'>×</button></div>" +
       "<div class='ecw-log' id='ecw-log' aria-live='polite'></div>" +
       "<div class='ecw-quick' id='ecw-quick'></div>" +
       "<form class='ecw-form' id='ecw-form'><input id='ecw-input' type='text' placeholder='Ask a question…' aria-label='Type your question' autocomplete='off' maxlength='400' /><button type='submit'>Send</button></form>" +
