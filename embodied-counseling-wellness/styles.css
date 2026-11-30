@@ -138,7 +138,7 @@ main .placeholder{background:#FFF6E3;border-color:#E2C27E;color:var(--ink)}
 .note{display:flex;gap:12px;align-items:flex-start;background:var(--note-bg);border:1px dashed var(--note);color:#183B4C;border-radius:12px;padding:12px 16px;font-size:.9rem;line-height:1.5;margin:18px 0;max-width:760px;font-family:var(--body)}
 .note b{font-weight:700}
 .note::before{content:attr(data-n);flex:none;width:24px;height:24px;border-radius:50%;background:var(--note);color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:700;margin-top:1px}
-.hero .note{background:rgba(234,243,247,.95)}
+.hero p.note{background:rgba(234,243,247,.97);color:#183B4C;font-size:.9rem;margin:24px 0 0}
 body.notes-off .note{display:none}
 
 /* booking dialog (demo) */
