@@ -1,0 +1,50 @@
+// Concept-site helpers: notes toggle, mobile menu, booking demo dialog, team filter.
+(function () {
+  var KEY = 'ecw-notes';
+  var body = document.body;
+  var btn = document.getElementById('notes-toggle');
+  var off = false;
+  try { off = localStorage.getItem(KEY) === 'off'; } catch (e) {}
+  if (/[?&]notes=off/.test(location.search)) off = true;
+  function paint() {
+    body.classList.toggle('notes-off', off);
+    if (btn) btn.textContent = off ? 'Show improvement notes' : 'Hide improvement notes';
+  }
+  paint();
+  if (btn) btn.addEventListener('click', function () {
+    off = !off; paint();
+    try { localStorage.setItem(KEY, off ? 'off' : 'on'); } catch (e) {}
+  });
+
+  var nav = document.querySelector('.nav');
+  var menu = document.querySelector('.menu-btn');
+  if (menu) menu.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    menu.setAttribute('aria-expanded', open);
+  });
+
+  // Booking buttons: on the live site each opens SimplePractice with the service chosen.
+  var dlg = document.createElement('dialog');
+  dlg.innerHTML = '<h3>Book: <span></span></h3><p>On the live site this button opens the SimplePractice booking window, styled to match, with this service already chosen where SimplePractice supports it.</p><div class="actions"><a class="btn btn-dark btn-sm" href="https://embodiedcw.clientsecure.me" target="_blank" rel="noopener">Open the current client portal</a><button class="btn btn-line btn-sm" value="close">Close</button></div>';
+  body.appendChild(dlg);
+  dlg.querySelector('button').addEventListener('click', function () { dlg.close(); });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-book]');
+    if (!b) return;
+    e.preventDefault();
+    dlg.querySelector('h3 span').textContent = b.getAttribute('data-book') || 'a session';
+    if (dlg.showModal) dlg.showModal(); else location.href = 'https://embodiedcw.clientsecure.me';
+  });
+
+  // Team filter
+  var chips = document.querySelectorAll('.chips button');
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () {
+      var f = c.getAttribute('data-filter');
+      chips.forEach(function (x) { x.setAttribute('aria-pressed', x === c); });
+      document.querySelectorAll('.person').forEach(function (p) {
+        p.hidden = f !== 'all' && (p.getAttribute('data-group') || '').indexOf(f) < 0;
+      });
+    });
+  });
+})();

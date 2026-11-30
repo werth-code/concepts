@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Website Improvements | Embodied Counseling &amp; Wellness concept</title>
+  <meta name="description" content="What we'd improve on embodiedcw.com: online booking, the services section, the massage and craniosacral pages, team profiles, and local SEO." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="concept-bar">
+  <span>Concept preview for Embodied Counseling &amp; Wellness by Werth Design. This is not the live site.</span>
+  <a href="index.html">View the concept home page →</a>
+</div>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="index.html"><img src="assets/logo.png" alt="Embodied Counseling and Wellness" width="600" height="231" /></a>
+    <ul>
+      <li><a href="index.html">Home concept</a></li>
+      <li><a href="massage.html">Massage concept</a></li>
+      <li><a href="team.html">Team concept</a></li>
+      <li><a href="improvements.html" aria-current="page">Improvements</a></li>
+    </ul>
+    <button class="menu-btn" aria-expanded="false" aria-label="Open menu">Menu</button>
+  </div>
+</header>
+
+<main>
+  <section style="padding-bottom:48px">
+    <div class="wrap">
+      <p class="eyebrow">embodiedcw.com · reviewed Nov 30, 2026</p>
+      <h1>What we'd improve, and why</h1>
+      <p class="lead" style="margin-top:16px">The site already has a calm look and warm, thoughtful copy. The biggest wins come from one-click booking on every page, getting found on Google Maps, and fixing a few hidden technical problems that Google notices even though visitors don't.</p>
+      <div class="tiles" style="margin-top:40px">
+        <a class="tile" href="index.html"><img src="assets/h1.jpg" alt="" /><div><h3>Home page</h3><p>Services in two clear groups, Book buttons, address and local SEO.</p></div></a>
+        <a class="tile" href="massage.html"><img src="assets/m2.jpg" alt="" /><div><h3>Massage &amp; Craniosacral</h3><p>Rebuilt in the Reiki page's style, with separate booking for each session.</p></div></a>
+        <a class="tile" href="team.html"><img src="assets/h2.jpg" alt="" /><div><h3>Team</h3><p>A filterable grid, a profile for everyone, and Book-with-me buttons.</p></div></a>
+      </div>
+      <p style="margin-top:18px;color:var(--ink-soft);font-size:.92rem">Tip: the blue numbered notes on each concept page explain each change. Use "Hide improvement notes" in the top bar to see the clean version.</p>
+    </div>
+  </section>
+
+  <section class="band" id="booking">
+    <div class="wrap">
+      <p class="eyebrow">Fix #1 · Online booking</p>
+      <h2>Make the SimplePractice button match the site</h2>
+      <p class="lead" style="margin-top:14px">The SimplePractice embed brings its own styling: a <code>&lt;style&gt;</code> block plus a <code>spwidget-button</code> class. Those override the site's look. Remove them and give the button the same Squarespace classes the other buttons already use.</p>
+      <div class="ba" style="margin-top:32px">
+        <div>
+          <p class="eyebrow" style="margin-bottom:16px">Before (illustration)</p>
+          <span class="fake-sp">Request appointment</span>
+          <p style="margin-top:16px;color:var(--ink-soft);font-size:.95rem">The widget's own font, color, and corners, so it looks like it belongs to a different website.</p>
+        </div>
+        <div>
+          <p class="eyebrow" style="margin-bottom:16px">After</p>
+          <div class="actions"><a class="btn btn-light" href="#book" data-book="a session">Book a session</a><a class="btn btn-dark" href="#book" data-book="a session">Book a session</a></div>
+          <p style="margin-top:16px;color:var(--ink-soft);font-size:.95rem">The site's own button: PT Serif 16px, 15px corners, cream #F7EEE0 or brown #2F241B.</p>
+        </div>
+      </div>
+<pre>&lt;!-- Squarespace Code block. Delete SimplePractice's &lt;style&gt;…&lt;/style&gt; first. --&gt;
+&lt;div class="sqs-block-button-container sqs-block-button-container--center"&gt;
+  &lt;a href="https://embodiedcw.clientsecure.me"
+     class="sqs-block-button-element--medium sqs-button-element--primary sqs-block-button-element"
+     data-spwidget-…="(keep every data-spwidget attribute exactly as SimplePractice gave it)"&gt;
+    Book a session
+  &lt;/a&gt;
+&lt;/div&gt;
+&lt;script src="(keep SimplePractice's script line unchanged)"&gt;&lt;/script&gt;</pre>
+      <p style="margin-top:14px;color:var(--ink-soft);font-size:.92rem">Fallback: leave the embed alone and add Custom CSS that sets <code>.spwidget-button</code> to the same colors, font, and corners with <code>!important</code>.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Site audit</p>
+      <h2 style="margin-bottom:24px">What we found</h2>
+      <div style="overflow-x:auto">
+      <table class="issues">
+        <thead><tr><th>Where</th><th>Issue</th><th>Why it matters</th><th>Impact</th></tr></thead>
+        <tbody>
+          <tr><td>Every page</td><td>No street address on the site, and no local-business data for Google</td><td>Google can't confidently tie the site to a Wilmington location for Maps and "near me" searches</td><td><span class="pill hi">High</span></td></tr>
+          <tr><td>Massage page</td><td>No booking button at all; no therapist named</td><td>Ready-to-book visitors have nowhere to click</td><td><span class="pill hi">High</span></td></tr>
+          <tr><td>All service pages</td><td>Booking widget doesn't match the site</td><td>Looks untrustworthy; buttons get skipped</td><td><span class="pill hi">High</span></td></tr>
+          <tr><td>FAQ page</td><td>The FAQ code for Google is broken by raw line breaks in the pricing answer</td><td>Google ignores the whole FAQ block</td><td><span class="pill md">Medium</span></td></tr>
+          <tr><td>Home + 5 service pages</td><td>No H1 (main heading)</td><td>The H1 is Google's strongest clue to what a page is about</td><td><span class="pill md">Medium</span></td></tr>
+          <tr><td>Site-wide</td><td>Google sees the name as "ECW"; titles end in "— ECW"</td><td>People search "Embodied Counseling", not "ECW"</td><td><span class="pill md">Medium</span></td></tr>
+          <tr><td>Home</td><td>A link goes to /counseling-services, which is a 404 (page not found)</td><td>Dead ends hurt trust and SEO</td><td><span class="pill md">Medium</span></td></tr>
+          <tr><td>/services-1</td><td>Exact duplicate of /individual-therapy</td><td>Duplicate pages compete with each other</td><td><span class="pill lo">Low</span></td></tr>
+          <tr><td>Team, Contact, FAQ, Jobs</td><td>No meta description</td><td>Google writes its own search snippet, usually poorly</td><td><span class="pill lo">Low</span></td></tr>
+          <tr><td>Home (7), Team (7)</td><td>Images with no alt text</td><td>Accessibility and image search</td><td><span class="pill lo">Low</span></td></tr>
+          <tr><td>Home services</td><td>Five equal blocks, light text on gray</td><td>Hard to scan and hard to read</td><td><span class="pill md">Medium</span></td></tr>
+          <tr><td>Team page</td><td>One long column; 2 people have no profile page</td><td>Hard to compare providers or see who offers what</td><td><span class="pill md">Medium</span></td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <p class="eyebrow">Getting found on Google</p>
+      <h2>Local SEO, in order of impact</h2>
+      <div class="compare" style="margin-top:28px">
+        <div class="opt"><h3>1 · Google Business Profile</h3><p style="color:var(--ink-soft)">Claim and verify the listing, choose categories (Counselor, Mental Health Service, Massage Therapist), add services, photos, hours, and the booking link, and post monthly. This is what shows on Maps.</p></div>
+        <div class="opt"><h3>2 · On-page basics</h3><p style="color:var(--ink-soft)">One H1 per page, "Service in Wilmington, DE" titles, meta descriptions, alt text, the address in the footer, valid FAQ code, and local-business code. All of it can be done in Squarespace without coding.</p></div>
+        <div class="opt"><h3>3 · Pages people search for</h3><p style="color:var(--ink-soft)">One page each for EMDR, Clinical Hypnosis, Craniosacral Therapy, Postpartum and Perinatal, and Anxiety &amp; OCD. Each needs 600+ words, the city name, an FAQ, and a Book button.</p></div>
+        <div class="opt"><h3>4 · Directories &amp; reviews</h3><p style="color:var(--ink-soft)">Psychology Today, the Postpartum Support International directory, and massage and craniosacral directories. Under the ACA Code of Ethics (C.3.b), counselors don't solicit testimonials from clients, so only massage and Reiki clients are invited to leave reviews.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Roadmap</p>
+      <h2 style="margin-bottom:28px">About six weeks of setup, then a monthly rhythm</h2>
+      <div class="phases">
+        <div class="phase now"><h3>1 · Quick fixes</h3><p class="when">Weeks 1–2</p><ul><li>Booking button fix</li><li>Broken links, H1s</li><li>Descriptions, alt text</li><li>FAQ code fix</li><li>Google profile setup</li></ul></div>
+        <div class="phase"><h3>2 · Bodywork pages</h3><p class="when">Weeks 2–4</p><ul><li>Massage page rebuild</li><li>New Craniosacral page</li><li>Separate booking services</li><li>Launch posts for the new therapist</li></ul></div>
+        <div class="phase"><h3>3 · Home &amp; Team</h3><p class="when">Weeks 4–6</p><ul><li>Regroup home services</li><li>Team grid</li><li>A profile page for everyone</li><li>Book-with-me buttons</li></ul></div>
+        <div class="phase"><h3>4 · Ongoing</h3><p class="when">Monthly</p><ul><li>Specialty SEO pages</li><li>Directory listings</li><li>3 social posts a week</li><li>Monthly Google post</li></ul></div>
+      </div>
+      <div class="strip" style="margin-top:48px">
+        <div><h3>What we still need from Casey</h3><p>The office street address, the new therapist's name, photo, and training, session lengths and rates for massage and craniosacral, and which SimplePractice and Squarespace plans the practice is on.</p></div>
+        <a class="btn btn-dark" href="https://werth.design/" target="_blank" rel="noopener">Talk with Werth Design</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fine" style="border:0;margin:0;padding:0"><span>Concept for Embodied Counseling &amp; Wellness · embodiedcw.com</span><span>Concept mockup by Werth Design · werth.design</span></div>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>
