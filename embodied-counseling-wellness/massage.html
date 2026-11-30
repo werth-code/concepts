@@ -22,6 +22,7 @@
        "acceptedAnswer": {"@type": "Answer", "text": "Massage works hands-on with muscle and soft tissue, at a pressure you choose. Craniosacral therapy uses very light, still touch, mostly at the head, spine and sacrum, while you stay fully clothed. It is often chosen by people who find deeper touch overwhelming."}},
       {"@type": "Question", "name": "What do I wear?",
        "acceptedAnswer": {"@type": "Answer", "text": "For massage, undress only to your comfort level; you are covered by a sheet throughout. For craniosacral therapy, wear comfortable clothes; you stay fully clothed."}},
+      {"@type": "Question", "name": "What are your massage rates?", "acceptedAnswer": {"@type": "Answer", "text": "A 60-minute massage is $100 and a 90-minute massage is $140."}},
       {"@type": "Question", "name": "How do I book?",
        "acceptedAnswer": {"@type": "Answer", "text": "Use the Book button for the session you want. You can choose a time online without calling."}}
     ]
@@ -40,9 +41,10 @@
   <div class="wrap nav">
     <a class="logo" href="index.html"><img src="assets/logo.png" alt="Embodied Counseling and Wellness" width="600" height="231" /></a>
     <ul>
-      <li><a href="index.html#services">Services</a></li>
-      <li><a href="massage.html" aria-current="page">Massage &amp; Bodywork</a></li>
+      <li class="has-sub"><a href="index.html#services" aria-current="page">Services<span class="caret" aria-hidden="true">▾</span></a>
+        <ul class="sub"><li class="grp" aria-hidden="true">Counseling &amp; Therapy</li><li><a href="individual-therapy.html">Individual Therapy</a></li><li><a href="perinatal.html">Perinatal Mental Health</a></li><li><a href="trauma-therapy.html">Trauma Therapy: EMDR &amp; Hypnosis</a></li><li class="grp" aria-hidden="true">Body &amp; Energy Work</li><li><a href="massage.html" aria-current="page">Massage Therapy</a></li><li><a href="craniosacral.html">Craniosacral Therapy</a></li><li><a href="reiki.html">Reiki &amp; Energy Healing</a></li></ul></li>
       <li><a href="team.html">Our Team</a></li>
+      <li><a href="faq.html">FAQ</a></li>
       <li><a href="contact.html">Contact</a></li>
     </ul>
     <a class="portal link" href="https://embodiedcw.clientsecure.me" target="_blank" rel="noopener">Client portal</a>
@@ -72,14 +74,14 @@
       <p class="note" data-n="2"><span><b>Practitioner first, like the Reiki page.</b> The Reiki page works because it's personal. Each therapist gets a photo, their story in their own words, and their own Book button.</span></p>
       <div class="compare" style="margin-top:32px">
         <div class="opt">
-          <div style="display:flex;gap:18px;align-items:center"><img class="avatar" src="assets/p-laura.jpg" alt="Headshot of Laura Parker" loading="lazy" style="width:88px;height:88px" /><div><h3>Laura Parker, LMT</h3><p style="color:var(--ink-soft)">Licensed Massage Therapist · She/Her</p></div></div>
+          <div style="display:flex;gap:18px;align-items:center"><a href="laura.html"><img class="avatar" src="assets/p-laura.jpg" alt="Headshot of Laura Parker" loading="lazy" style="width:88px;height:88px" /></a><div><h3><a href="laura.html" style="text-decoration:none">Laura Parker, LMT</a></h3><p style="color:var(--ink-soft)">Licensed Massage Therapist · She/Her</p></div></div>
           <p>"I specialize in individualized sessions tailored to each client's needs, supporting concerns such as chronic pain, migraines, fibromyalgia, injuries, neurological conditions, and PTSD. Each session is guided by consent, choice, and collaboration."</p>
           <div class="actions" style="align-items:center"><a class="btn btn-light btn-sm" href="#book" data-book="Massage Therapy with Laura">Book with Laura</a><a class="link" href="contact.html?provider=laura">Message Laura →</a></div>
         </div>
         <div class="opt">
           <div style="display:flex;gap:18px;align-items:center"><span class="avatar" style="width:88px;height:88px;background:#DCE3D6">+</span><div><h3><span class="placeholder">New therapist name</span>, LMT</h3><p style="color:var(--ink-soft)">Craniosacral Therapy specialist</p></div></div>
           <p><span class="placeholder">A first-person story: how they came to craniosacral work, their training, and what clients often notice after a session.</span></p>
-          <div class="actions" style="align-items:center"><a class="btn btn-light btn-sm" href="#book" data-book="Craniosacral Therapy">Book Craniosacral</a><a class="link" href="contact.html?provider=cst">Send a message →</a></div>
+          <div class="actions" style="align-items:center"><a class="btn btn-light btn-sm" href="#book" data-book="Craniosacral Therapy">Book Craniosacral</a><a class="link" href="craniosacral.html">About craniosacral →</a></div>
         </div>
       </div>
     </div>
@@ -102,8 +104,8 @@
             <dt>Clothing</dt><dd>Undressed to your comfort level, under a sheet</dd>
             <dt>Good for</dt><dd>Muscle tension, chronic pain, mobility, stress</dd>
             <dt>Techniques</dt><dd>Myofascial release, active isolated stretching, lymphatic drainage, silicone cupping</dd>
-            <dt>Length</dt><dd><span class="placeholder">60 / 90 min</span></dd>
-            <dt>Rate</dt><dd><span class="placeholder">$ —</span></dd>
+            <dt>Length</dt><dd>60 or 90 minutes</dd>
+            <dt>Rate</dt><dd>$100 · 60 min &nbsp;|&nbsp; $140 · 90 min</dd>
           </dl>
           <a class="btn btn-dark" href="#book" data-book="Massage Therapy">Book Massage</a>
         </article>
@@ -148,9 +150,11 @@
       <h2 style="margin-bottom:16px">Before your first session</h2>
       <details open><summary>What's the difference between massage and craniosacral therapy?</summary><p>Massage works hands-on with muscle and soft tissue, at a pressure you choose. Craniosacral therapy uses very light, still touch, mostly at the head, spine, and sacrum, while you stay fully clothed. It's often chosen by people who find deeper touch overwhelming.</p></details>
       <details><summary>What do I wear?</summary><p>For massage, undress only to your comfort level; you're covered by a sheet throughout. For craniosacral therapy, wear comfortable clothes; you stay fully clothed.</p></details>
-      <details><summary>How do I book?</summary><p>Use the Book button for the session you want. You can choose a time online without calling.</p></details>
-      <details><summary>What are your rates?</summary><p><span class="placeholder">Rates for each session type and length.</span></p></details>
-      <details><summary>Do you accept insurance? What payment do you take?</summary><p><span class="placeholder">Insurance and payment details.</span></p></details>
+      <details><summary>How do I book?</summary><p>Use the Book button for the session you want and choose a time online. Questions? Text or call 302-797-1233, or <a class="link" href="contact.html?service=Massage">send us a message</a>.</p></details>
+      <details><summary>What are your massage rates?</summary><p>60-minute session $100 · 90-minute session $140. Craniosacral rates: <span class="placeholder">to confirm</span>.</p></details>
+      <details><summary>Do you accept insurance?</summary><p>Massage therapy is typically self-pay. If you have questions about reimbursement or documentation, we're happy to talk through your options.</p></details>
+      <details><summary>What forms of payment do you accept?</summary><p>We accept checks, FSA, HSA, and all major credit cards. If you pay cash, we ask for exact change.</p></details>
+      <p style="margin-top:18px"><a class="link" href="faq.html">All FAQs &amp; rates →</a></p>
       <p class="note" data-n="4"><span><b>The FAQ is also marked up for Google</b> (valid FAQ data in the page code), so answers can appear right in search results.</span></p>
     </div>
   </section>
@@ -166,8 +170,9 @@
 <footer>
   <div class="wrap">
     <div class="foot">
-      <div><h4>Embodied Counseling &amp; Wellness</h4><p>Trauma-informed therapy, massage, craniosacral therapy and Reiki in North Wilmington, DE.</p></div>
-      <div><h4>Services</h4><ul><li><a href="index.html#services">Therapy</a></li><li><a href="massage.html">Massage &amp; Craniosacral</a></li><li><a href="index.html#services">Reiki</a></li></ul></div>
+      <div><h4>Embodied Counseling &amp; Wellness</h4><p>Trauma-informed therapy, massage, craniosacral therapy and Reiki in North Wilmington, DE.</p><p style="margin-top:12px"><a href="https://www.instagram.com/embodiedcw/">Instagram</a></p></div>
+      <div><h4>Services</h4><ul><li><a href="individual-therapy.html">Individual Therapy</a></li><li><a href="perinatal.html">Perinatal Mental Health</a></li><li><a href="trauma-therapy.html">Trauma Therapy: EMDR &amp; Hypnosis</a></li><li><a href="massage.html">Massage Therapy</a></li><li><a href="craniosacral.html">Craniosacral Therapy</a></li><li><a href="reiki.html">Reiki &amp; Energy Healing</a></li></ul></div>
+      <div><h4>Practice</h4><ul><li><a href="team.html">Our team</a></li><li><a href="faq.html">FAQ &amp; rates</a></li><li><a href="careers.html">Careers</a></li><li><a href="https://embodiedcw.clientsecure.me">Client portal</a></li></ul></div>
       <div><h4><a href="contact.html">Contact</a></h4><ul><li><a href="contact.html">Send us a message</a></li><li><a href="tel:+13027971233">302-797-1233</a></li><li><a href="mailto:info@embodiedcw.com">info@embodiedcw.com</a></li><li><span class="placeholder">Street address</span></li></ul></div>
       <div><h4>If you need help now</h4><ul><li>Call or text <b>988</b>, Suicide &amp; Crisis Lifeline</li><li>National Maternal Mental Health Hotline: 1-833-TLC-MAMA</li></ul></div>
     </div>
