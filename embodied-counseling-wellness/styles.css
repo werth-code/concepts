@@ -380,3 +380,59 @@ footer .fine{margin-top:24px;border-top:0;padding-top:0}
   .menu-btn{padding:8px 11px}
 }
 @media (max-width:360px){.nav .logo img{height:42px}}
+
+/* ---------- alignment: narrow text columns stay left-aligned with the page ---------- */
+.measure>*{max-width:900px}
+
+/* ---------- buttons never underline ---------- */
+.btn,.btn:hover,.btn:focus,a.btn:hover,footer a.btn:hover{text-decoration:none}
+footer .foot a:hover{text-decoration:none}
+
+/* ---------- motion, round 2 ---------- */
+/* Nav: underline grows from the left */
+.nav>ul>li>a{position:relative;border-bottom:0!important}
+.nav>ul>li>a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.nav>ul>li>a:hover::after,.nav>ul>li>a[aria-current]::after{transform:scaleX(1)}
+.caret{display:inline-block;transition:transform .25s ease}
+.has-sub:hover .caret,.has-sub:focus-within .caret{transform:rotate(180deg)}
+
+/* Buttons and links */
+.btn:active{transform:translateY(0) scale(.97)}
+.link{transition:border-color .25s ease,color .25s ease}
+footer .foot a{display:inline-block;transition:color .2s ease,transform .25s ease}
+footer .foot a:hover{transform:translateX(3px)}
+
+/* Inner-page heroes play in on load */
+.page-hero .crumbs,.page-hero .eyebrow,.page-hero h1,.page-hero .cred,.page-hero .lead,.page-hero .facts,.page-hero .actions,.page-hero .note,.page-hero .wrap>p{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.page-hero .eyebrow{animation-delay:.05s}
+.page-hero h1{animation-delay:.1s}
+.page-hero .cred{animation-delay:.16s}
+.page-hero .lead{animation-delay:.2s}
+.page-hero .facts{animation-delay:.26s}
+.page-hero .actions{animation-delay:.32s}
+.page-hero .note{animation-delay:.45s}
+.page-hero .split>img,.profile-hero img.portrait{animation:imgIn 1.3s cubic-bezier(.2,.7,.2,1) both .1s}
+@keyframes imgIn{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+
+/* Photos and headshots respond to hover */
+.split>img,.c-photo img{transition:transform .8s ease}
+.split:hover>img{transform:scale(1.015)}
+img.avatar{transition:transform .35s ease}
+.mini-pro:hover img.avatar,.person:hover img.avatar{transform:scale(1.06)}
+.facts span{transition:background .2s ease,border-color .2s ease}
+.card:hover .facts span,.person:hover .facts span{border-color:#D8CBB7}
+
+/* FAQ answers ease open */
+details summary{transition:color .2s ease}
+details summary:hover{color:var(--ink-soft)}
+details[open]>p{animation:rise .4s ease both}
+
+/* Step numbers fill in as they appear */
+.steps li::before{transition:background .5s ease,color .5s ease}
+.steps li.in::before{background:var(--brown);color:#FBF7EF}
+
+@media (prefers-reduced-motion:reduce){
+  .nav>ul>li>a::after,.caret,footer .foot a,.link,img.avatar,.split>img{transition:none}
+  .page-hero *,.page-hero .split>img,.profile-hero img.portrait,details[open]>p{animation:none!important}
+  footer .foot a:hover,.split:hover>img,.mini-pro:hover img.avatar,.person:hover img.avatar{transform:none}
+}

@@ -98,6 +98,11 @@
     "#ecw-launch{display:flex;align-items:center;gap:10px;background:#2F241B;color:#FBF7EF;border:0;border-radius:999px;padding:14px 20px 14px 16px;font:inherit;font-size:15px;cursor:pointer;box-shadow:0 10px 30px rgba(35,27,24,.28)}" +
     "#ecw-launch .dot{width:26px;height:26px;border-radius:50%;background:conic-gradient(#E7B9AE,#B9D3E0,#BFD6B4,#E7B9AE);flex:none}" +
     "#ecw-chat.open #ecw-launch{display:none}" +
+    "#ecw-launch{animation:ecwNudge 1.2s ease 4s 1 both;transition:transform .2s ease,box-shadow .2s ease}#ecw-launch:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(35,27,24,.34)}" +
+    "@keyframes ecwNudge{0%,100%{transform:none}30%{transform:translateY(-6px)}55%{transform:translateY(0)}75%{transform:translateY(-3px)}}" +
+    ".ecw-panel{transform-origin:bottom right}#ecw-chat.open .ecw-panel{animation:ecwOpen .28s cubic-bezier(.2,.7,.2,1) both}@keyframes ecwOpen{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}" +
+    ".ecw-msg{animation:ecwIn .3s ease both}" +
+    "@media (prefers-reduced-motion:reduce){#ecw-launch,#ecw-chat.open .ecw-panel,.ecw-msg,.ecw-chip{animation:none}}" +
     ".ecw-panel{display:none;width:380px;max-width:calc(100vw - 24px);height:560px;max-height:calc(100vh - 40px);background:#FBF7EF;border:1px solid #E4D9C8;border-radius:22px;box-shadow:0 24px 60px rgba(35,27,24,.3);overflow:hidden;flex-direction:column}" +
     "#ecw-chat.open .ecw-panel{display:flex}" +
     ".ecw-head{display:flex;align-items:center;gap:12px;padding:14px 16px;background:#2F241B;color:#FBF7EF}" +

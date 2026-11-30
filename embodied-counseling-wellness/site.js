@@ -45,14 +45,20 @@
       document.querySelectorAll('.person').forEach(function (p) {
         p.hidden = f !== 'all' && (p.getAttribute('data-group') || '').indexOf(f) < 0;
       });
+      // Re-play a quick rise on the cards that remain.
+      var shown = [].filter.call(document.querySelectorAll('.person'), function (p) { return !p.hidden; });
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) shown.forEach(function (p, i) {
+        p.style.animation = 'none'; void p.offsetWidth;
+        p.style.animation = 'rise .5s cubic-bezier(.2,.7,.2,1) both ' + (i * 0.06) + 's';
+      });
     });
   });
   // ---- Motion: reveal blocks as they scroll into view (skipped for reduced motion) ----
-  var SEL = '.group-head, .cards > *, .team-grid > *, .compare > *, .tiles > *, .phases > *, .strip, .split > *, .ticks, details, blockquote, .issues, .ba > *, .c-intro, .form-col, .c-photo, main section .center, .chips, .opt-list';
+  var SEL = '.group-head, .cards > *, .team-grid > *, .compare > *, .tiles > *, .phases > *, .strip, .split > *, .two-col > *, .steps > li, .ticks > li, .approaches > *, .mini-pros > *, .side-card, .job, .faq-group, details, blockquote, .issues, .ba > *, .c-intro, .form-col, .c-photo, main section .center, .chips, main section > .wrap > .eyebrow, main section > .wrap > h2';
   function showAll() { document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); }); }
   try {
     var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var items = [].slice.call(document.querySelectorAll(SEL)).filter(function (el) { return !el.closest('.hero'); });
+    var items = [].slice.call(document.querySelectorAll(SEL)).filter(function (el) { return !el.closest('.hero, .page-hero'); });
     items.forEach(function (el) {
       el.classList.add('reveal');
       var sibs = [].filter.call(el.parentNode.children, function (c) { return c.matches(SEL); });
