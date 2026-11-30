@@ -56,98 +56,107 @@
 
 <main id="main">
   <section class="contact-page">
-    <div class="wrap contact-grid">
-
-      <div class="c-intro">
+    <div class="wrap">
+      <div class="c-head">
         <p class="eyebrow">Contact us</p>
         <h1>Let's talk</h1>
-        <p class="lead">Have a question, or not sure where to start? Send us a note and we'll reply within <span class="placeholder">1 business day</span>.</p>
-
-        <ul class="c-details">
-          <li><span>Phone</span><a href="tel:+13027971233">302-797-1233</a></li>
-          <li><span>Email</span><a href="mailto:info@embodiedcw.com">info@embodiedcw.com</a></li>
-          <li><span>Office</span><span class="placeholder">Street address, Wilmington, DE 198xx</span></li>
-        </ul>
-
-        <p class="c-book">Ready to book? <a class="link" href="#book" data-book="a session">Choose a time online →</a></p>
+        <p class="lead">Have a question, or not sure where to start? Send a note and we'll help you find the right fit.</p>
       </div>
 
-      <div class="form-col">
-        <form id="inquiry" class="form-card" novalidate>
-          <div class="field">
-            <label for="f-name">Your name</label>
-            <input id="f-name" name="name" autocomplete="name" required />
-            <p class="err" id="e-name"></p>
+      <div class="contact-card">
+        <aside class="cc-side">
+          <img src="assets/c1.webp" alt="A letter board reading 'Difficult roads lead to beautiful destinations' beside a small potted plant" />
+          <div>
+            <h2 class="cc-title">Reach us directly</h2>
+            <ul class="cc-list">
+              <li><span class="cc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span><small>Call or text</small><a href="tel:+13027971233">302-797-1233</a></span></li>
+              <li><span class="cc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><small>Email</small><a href="mailto:info@embodiedcw.com">info@embodiedcw.com</a></span></li>
+              <li><span class="cc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><small>Office</small><span class="placeholder">Street address, North Wilmington, DE</span></span></li>
+            </ul>
           </div>
-          <div class="f-row two">
-            <div class="field">
-              <label for="f-email">Email</label>
-              <input id="f-email" name="email" type="email" autocomplete="email" required />
-              <p class="err" id="e-email"></p>
-            </div>
-            <div class="field">
-              <label for="f-phone">Phone <span class="optional">(optional)</span></label>
-              <input id="f-phone" name="phone" type="tel" autocomplete="tel" />
-              <p class="err" id="e-phone"></p>
-            </div>
+          <div class="cc-book">
+            <span class="cc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+            <span><strong>Know what you need?</strong><br />Skip the wait and pick a time.</span>
+            <a class="btn btn-light btn-sm" href="#book" data-book="a session">Book online</a>
           </div>
-          <div class="f-row two">
-            <div class="field">
-              <label for="f-service">I'm interested in</label>
-              <select id="f-service" name="service" required>
-                <option value="">Choose one…</option>
-                <option>Therapy</option>
-                <option>Perinatal mental health</option>
-                <option>Trauma therapy (EMDR / hypnosis)</option>
-                <option>Massage therapy</option>
-                <option>Craniosacral therapy</option>
-                <option>Reiki</option>
-                <option>Not sure yet</option>
-              </select>
-              <p class="err" id="e-service"></p>
-            </div>
-            <div class="field">
-              <label for="f-provider">Provider <span class="optional">(optional)</span></label>
-              <select id="f-provider" name="provider">
-                <option value="">No preference</option>
-                <option value="casey" data-service="Therapy">Casey Obstfeld, LPCMH</option>
-                <option value="megan" data-service="Therapy">Megan Pennington, MA</option>
-                <option value="colby" data-service="Therapy">Colby Ball, LACMH</option>
-                <option value="caitlin" data-service="Perinatal mental health">Caitlin Harrison, LPCMH</option>
-                <option value="laura" data-service="Massage therapy">Laura Parker, LMT</option>
-                <option value="cst" data-service="Craniosacral therapy">Our craniosacral therapist</option>
-                <option value="jenn" data-service="Reiki">Jenn Demers (Reiki)</option>
-              </select>
-            </div>
-          </div>
-          <div class="field">
-            <label for="f-msg">Message <span class="optional">(optional)</span></label>
-            <textarea id="f-msg" name="message" rows="4" maxlength="800" aria-describedby="msg-hint"></textarea>
-            <p class="hint" id="msg-hint">Please keep it brief and leave out health details. We'll talk through those privately.</p>
-          </div>
-          <div class="hp" aria-hidden="true"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off" /></label></div>
-          <button class="btn btn-dark btn-block" type="submit">Send message</button>
-          <p class="hint center">Concept demo: this form checks your answers but doesn't send anything.</p>
-        </form>
+          <p class="cc-crisis">Not for emergencies. In a crisis, call or text <a href="tel:988">988</a> or call 911.</p>
+        </aside>
 
-        <div id="sent" class="form-card sent" hidden tabindex="-1">
-          <div class="tick" aria-hidden="true">✓</div>
-          <h2>Thank you, <span id="sent-name"></span>.</h2>
-          <p><span id="sent-who">We'll</span> be in touch about <strong id="sent-service"></strong> within <span class="placeholder">1 business day</span>.</p>
-          <p class="hint">Concept demo: nothing was sent or stored.</p>
-          <div class="actions"><a class="btn btn-dark btn-sm" href="#book" data-book="a session">Book online now</a><button class="btn btn-line btn-sm" type="button" id="again">Send another</button></div>
+        <div class="cc-main">
+          <form id="inquiry" class="form-card" novalidate>
+            <div class="cc-form-head">
+              <h2>Send a message</h2>
+              <p>We usually reply within <span class="placeholder">1 business day</span>.</p>
+            </div>
+            <div class="field">
+              <label for="f-name">Your name</label>
+              <input id="f-name" name="name" autocomplete="name" required />
+              <p class="err" id="e-name"></p>
+            </div>
+            <div class="f-row two">
+              <div class="field">
+                <label for="f-email">Email</label>
+                <input id="f-email" name="email" type="email" autocomplete="email" required />
+                <p class="err" id="e-email"></p>
+              </div>
+              <div class="field">
+                <label for="f-phone">Phone <span class="optional">(optional)</span></label>
+                <input id="f-phone" name="phone" type="tel" autocomplete="tel" />
+                <p class="err" id="e-phone"></p>
+              </div>
+            </div>
+            <div class="f-row two">
+              <div class="field">
+                <label for="f-service">I'm interested in</label>
+                <select id="f-service" name="service" required>
+                  <option value="">Choose one…</option>
+                  <option>Therapy</option>
+                  <option>Perinatal mental health</option>
+                  <option>Trauma therapy (EMDR / hypnosis)</option>
+                  <option>Massage therapy</option>
+                  <option>Craniosacral therapy</option>
+                  <option>Reiki</option>
+                  <option>Not sure yet</option>
+                </select>
+                <p class="err" id="e-service"></p>
+              </div>
+              <div class="field">
+                <label for="f-provider">Provider <span class="optional">(optional)</span></label>
+                <select id="f-provider" name="provider">
+                  <option value="">No preference</option>
+                  <option value="casey" data-service="Therapy">Casey Obstfeld, LPCMH</option>
+                  <option value="megan" data-service="Therapy">Megan Pennington, MA</option>
+                  <option value="colby" data-service="Therapy">Colby Ball, LACMH</option>
+                  <option value="caitlin" data-service="Perinatal mental health">Caitlin Harrison, LPCMH</option>
+                  <option value="laura" data-service="Massage therapy">Laura Parker, LMT</option>
+                  <option value="cst" data-service="Craniosacral therapy">Our craniosacral therapist</option>
+                  <option value="jenn" data-service="Reiki">Jenn Demers (Reiki)</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-msg">Message <span class="optional">(optional)</span></label>
+              <textarea id="f-msg" name="message" rows="4" maxlength="800" aria-describedby="msg-hint" placeholder="What would you like help with? A sentence or two is plenty."></textarea>
+              <p class="hint" id="msg-hint">Please leave out health details. We'll talk through those privately.</p>
+            </div>
+            <div class="hp" aria-hidden="true"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off" /></label></div>
+            <div class="cc-submit">
+              <button class="btn btn-dark" type="submit">Send message <span aria-hidden="true">→</span></button>
+              <p class="hint">Concept demo: checks your answers but doesn't send anything.</p>
+            </div>
+          </form>
+
+          <div id="sent" class="form-card sent" hidden tabindex="-1">
+            <div class="tick" aria-hidden="true">✓</div>
+            <h2>Thank you, <span id="sent-name"></span>.</h2>
+            <p>We'll be in touch about <strong id="sent-service"></strong> within <span class="placeholder">1 business day</span>.</p>
+            <p class="hint">Concept demo: nothing was sent or stored.</p>
+            <div class="actions"><a class="btn btn-dark btn-sm" href="#book" data-book="a session">Book online now</a><button class="btn btn-line btn-sm" type="button" id="again">Send another</button></div>
+          </div>
         </div>
       </div>
 
-      <figure class="c-photo">
-        <img src="assets/c1.webp" alt="A letter board reading 'Difficult roads lead to beautiful destinations' beside a small potted plant" loading="lazy" />
-      </figure>
-
-    </div>
-
-    <div class="wrap">
-      <p class="note" data-n="1"><span><b>Short and calm:</b> a few short questions instead of an email link, including an optional provider choice that fills in automatically from each team member's card, so the office can reply with the right service. A regular Squarespace form isn't a HIPAA-secure channel, so the form asks people to leave out health details.</span></p>
-      <p class="c-crisis">Not for emergencies. If you're in crisis, call or text <a href="tel:988">988</a> or call 911.</p>
+      <p class="note" data-n="1"><span><b>One connected card instead of scattered pieces.</b> Direct contact details, booking and the form now sit together, with a clear "Send a message" heading. The form asks for just enough to route the message, the provider choice fills in from each team member's card, and it reminds people to leave out health details, because a regular website form isn't a HIPAA-secure channel.</span></p>
     </div>
   </section>
 </main>

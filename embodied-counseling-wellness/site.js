@@ -43,7 +43,7 @@
     });
   });
   // ---- Motion: reveal blocks as they scroll into view (skipped for reduced motion) ----
-  var SEL = '.group-head, .cards > *, .team-grid > *, .compare > *, .tiles > *, .phases > *, .strip, .split > *, .two-col > *, .steps > li, .ticks > li, .approaches > *, .mini-pros > *, .side-card, .job, .faq-group, details, blockquote, .issues, .ba > *, .c-intro, .form-col, .c-photo, main section .center, .chips, main section > .wrap > .eyebrow, main section > .wrap > h2';
+  var SEL = '.group-head, .cards > *, .team-grid > *, .compare > *, .tiles > *, .phases > *, .strip, .split > *, .two-col > *, .steps > li, .ticks > li, .approaches > *, .mini-pros > *, .side-card, .job, .faq-group, details, blockquote, .issues, .ba > *, .c-intro, .form-col, .c-photo, .c-head, .contact-card, main section .center, .chips, main section > .wrap > .eyebrow, main section > .wrap > h2';
   function showAll() { document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); }); }
   try {
     var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
