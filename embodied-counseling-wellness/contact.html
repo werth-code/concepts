@@ -4,13 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Contact &amp; New Client Inquiry | Embodied Counseling &amp; Wellness, Wilmington, DE</title>
-  <meta name="description" content="Contact Embodied Counseling & Wellness in North Wilmington, DE. Ask a question or request a first appointment for therapy, massage, craniosacral therapy or Reiki." />
+  <title>Contact Us | Embodied Counseling &amp; Wellness, Wilmington, DE</title>
+  <meta name="description" content="Contact Embodied Counseling & Wellness in North Wilmington, DE about therapy, massage, craniosacral therapy or Reiki. We usually reply within one business day." />
   <link rel="canonical" href="https://www.embodiedcw.com/contact" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
@@ -36,151 +37,84 @@
 </header>
 
 <main>
-  <section style="padding-top:64px">
+  <section class="contact-page">
     <div class="wrap contact-grid">
-      <div>
+
+      <div class="c-intro">
         <p class="eyebrow">Contact us</p>
-        <h1>Let's find the right support for you</h1>
-        <p class="lead" style="margin-top:16px">Ask a question or request a first appointment. Our office usually replies within <span class="placeholder">1 business day</span>.</p>
+        <h1>Let's talk</h1>
+        <p class="lead">Have a question, or not sure where to start? Send us a note and we'll reply within <span class="placeholder">1 business day</span>.</p>
 
-        <div class="crisis" role="note">
-          <strong>If you are in crisis or thinking about harming yourself,</strong> call or text <a href="tel:988">988</a> (Suicide &amp; Crisis Lifeline) or call 911. This form is not monitored around the clock.
-        </div>
+        <ul class="c-details">
+          <li><span>Phone</span><a href="tel:+13027971233">302-797-1233</a></li>
+          <li><span>Email</span><a href="mailto:info@embodiedcw.com">info@embodiedcw.com</a></li>
+          <li><span>Office</span><span class="placeholder">Street address, Wilmington, DE 198xx</span></li>
+        </ul>
 
-        <div class="contact-facts">
-          <div><span class="eyebrow">Phone</span><a class="link" href="tel:+13027971233">302-797-1233</a></div>
-          <div><span class="eyebrow">Email</span><a class="link" href="mailto:info@embodiedcw.com">info@embodiedcw.com</a></div>
-          <div><span class="eyebrow">Fax</span>302-416-5793</div>
-          <div><span class="eyebrow">Office</span><span class="placeholder">Street address, Wilmington, DE 198xx</span></div>
-        </div>
-        <p style="margin-top:20px;color:var(--ink-soft);font-size:.95rem">Already know what you need? <a class="link" href="#book" data-book="a session">Book online</a>. You can choose a time without waiting for a reply.</p>
-        <p class="note" data-n="1"><span><b>A real inquiry form, not just an email link.</b> It asks the questions the office needs to match someone with the right service and provider. In this concept it validates the answers but sends nothing.</span></p>
-        <p class="note" data-n="2"><span><b>Privacy matters here.</b> A standard Squarespace form isn't a HIPAA-secure channel, so the form tells people not to include health details. For clinical intake, the live version could hand off to SimplePractice's secure contact form instead.</span></p>
+        <p class="c-book">Ready to book? <a class="link" href="#book" data-book="a session">Choose a time online →</a></p>
       </div>
 
       <div class="form-col">
-      <form id="inquiry" class="form-card" novalidate>
-        <div class="form-head">
-          <h2>New client inquiry</h2>
-          <p>Fields marked <span aria-hidden="true">*</span><span class="sr">with an asterisk</span> are required.</p>
-        </div>
-
-        <div class="f-row two">
-          <div class="field"><label for="f-first">First name *</label><input id="f-first" name="first" autocomplete="given-name" required /><p class="err" id="e-first"></p></div>
-          <div class="field"><label for="f-last">Last name *</label><input id="f-last" name="last" autocomplete="family-name" required /><p class="err" id="e-last"></p></div>
-        </div>
-        <div class="f-row two">
-          <div class="field"><label for="f-email">Email *</label><input id="f-email" name="email" type="email" autocomplete="email" required /><p class="err" id="e-email"></p></div>
-          <div class="field"><label for="f-phone">Phone <span class="optional">(optional)</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="302-555-0100" /><p class="err" id="e-phone"></p></div>
-        </div>
-
-        <fieldset class="field">
-          <legend>Best way to reach you *</legend>
-          <div class="pills">
-            <label><input type="radio" name="method" value="Email" checked /> Email</label>
-            <label><input type="radio" name="method" value="Phone call" /> Phone call</label>
-            <label><input type="radio" name="method" value="Text" /> Text</label>
-          </div>
-        </fieldset>
-
-        <div class="f-row two">
+        <form id="inquiry" class="form-card" novalidate>
           <div class="field">
-            <label for="f-service">I'm interested in *</label>
+            <label for="f-name">Your name</label>
+            <input id="f-name" name="name" autocomplete="name" required />
+            <p class="err" id="e-name"></p>
+          </div>
+          <div class="f-row two">
+            <div class="field">
+              <label for="f-email">Email</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required />
+              <p class="err" id="e-email"></p>
+            </div>
+            <div class="field">
+              <label for="f-phone">Phone <span class="optional">(optional)</span></label>
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel" />
+              <p class="err" id="e-phone"></p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-service">I'm interested in</label>
             <select id="f-service" name="service" required>
-              <option value="">Choose a service…</option>
-              <optgroup label="Counseling &amp; Therapy">
-                <option>Individual Therapy</option>
-                <option>Perinatal Mental Health</option>
-                <option>Specialized Trauma Therapy (EMDR / Hypnosis)</option>
-              </optgroup>
-              <optgroup label="Body &amp; Energy Work">
-                <option>Massage Therapy</option>
-                <option>Craniosacral Therapy</option>
-                <option>Reiki</option>
-              </optgroup>
-              <option>Not sure yet, help me choose</option>
+              <option value="">Choose one…</option>
+              <option>Therapy</option>
+              <option>Perinatal mental health</option>
+              <option>Trauma therapy (EMDR / hypnosis)</option>
+              <option>Massage therapy</option>
+              <option>Craniosacral therapy</option>
+              <option>Reiki</option>
+              <option>Not sure yet</option>
             </select>
             <p class="err" id="e-service"></p>
           </div>
           <div class="field">
-            <label for="f-provider">Preferred provider <span class="optional">(optional)</span></label>
-            <select id="f-provider" name="provider">
-              <option value="">No preference</option>
-              <option>Casey Obstfeld, LPCMH</option>
-              <option>Megan Pennington, MA</option>
-              <option>Colby Ball, LACMH</option>
-              <option>Caitlin Harrison, LPCMH</option>
-              <option>Laura Parker, LMT</option>
-              <option>Craniosacral therapist</option>
-              <option>Jenn Demers (Reiki)</option>
-            </select>
+            <label for="f-msg">Message <span class="optional">(optional)</span></label>
+            <textarea id="f-msg" name="message" rows="4" maxlength="800" aria-describedby="msg-hint"></textarea>
+            <p class="hint" id="msg-hint">Please keep it brief and leave out health details. We'll talk through those privately.</p>
           </div>
+          <div class="hp" aria-hidden="true"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off" /></label></div>
+          <button class="btn btn-dark btn-block" type="submit">Send message</button>
+          <p class="hint center">Concept demo: this form checks your answers but doesn't send anything.</p>
+        </form>
+
+        <div id="sent" class="form-card sent" hidden tabindex="-1">
+          <div class="tick" aria-hidden="true">✓</div>
+          <h2>Thank you, <span id="sent-name"></span>.</h2>
+          <p>We'll be in touch about <strong id="sent-service"></strong> within <span class="placeholder">1 business day</span>.</p>
+          <p class="hint">Concept demo: nothing was sent or stored.</p>
+          <div class="actions"><a class="btn btn-dark btn-sm" href="#book" data-book="a session">Book online now</a><button class="btn btn-line btn-sm" type="button" id="again">Send another</button></div>
         </div>
-
-        <div class="f-row two">
-          <fieldset class="field">
-            <legend>Who is the session for? *</legend>
-            <div class="pills">
-              <label><input type="radio" name="for" value="Myself" checked /> Myself</label>
-              <label><input type="radio" name="for" value="My teen" /> My teen</label>
-            </div>
-          </fieldset>
-          <fieldset class="field">
-            <legend>Have you been here before?</legend>
-            <div class="pills">
-              <label><input type="radio" name="returning" value="New" checked /> New</label>
-              <label><input type="radio" name="returning" value="Returning" /> Returning</label>
-            </div>
-          </fieldset>
-        </div>
-
-        <fieldset class="field">
-          <legend>When works for you? <span class="optional">(choose any)</span></legend>
-          <div class="pills">
-            <label><input type="checkbox" name="when" value="Mornings" /> Mornings</label>
-            <label><input type="checkbox" name="when" value="Afternoons" /> Afternoons</label>
-            <label><input type="checkbox" name="when" value="Evenings" /> Evenings</label>
-            <label><input type="checkbox" name="when" value="In person" /> In person</label>
-            <label><input type="checkbox" name="when" value="Virtual" /> Virtual (therapy only)</label>
-          </div>
-        </fieldset>
-
-        <div class="field">
-          <label for="f-msg">How can we help? <span class="optional">(optional)</span></label>
-          <textarea id="f-msg" name="message" rows="4" maxlength="800" aria-describedby="msg-hint"></textarea>
-          <p class="hint" id="msg-hint"><span id="msg-count">0</span>/800 · Please keep it brief and <strong>don't include health or medical details</strong>. We'll talk through those privately.</p>
-        </div>
-
-        <div class="hp" aria-hidden="true"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off" /></label></div>
-
-        <label class="consent"><input type="checkbox" id="f-consent" name="consent" required /> <span>I understand this form is for scheduling questions, not emergencies, and that ECW may contact me by the method I chose. *</span></label>
-        <p class="err" id="e-consent"></p>
-
-        <button class="btn btn-dark" type="submit" style="width:100%;margin-top:8px">Send inquiry</button>
-        <p class="hint" style="text-align:center;margin-top:10px">Concept demo: this form checks your answers but doesn't send anything.</p>
-      </form>
-
-      <div id="sent" class="form-card sent" hidden tabindex="-1">
-        <div class="tick" aria-hidden="true">✓</div>
-        <h2>Thank you, <span id="sent-name"></span></h2>
-        <p>On the live site, the office would receive this and reply by <strong id="sent-method"></strong>, usually within <span class="placeholder">1 business day</span>.</p>
-        <dl id="sent-summary"></dl>
-        <p class="hint">Concept demo: nothing was sent or stored.</p>
-        <div class="actions" style="margin-top:18px"><a class="btn btn-dark btn-sm" href="#book" data-book="a session">Book online now</a><button class="btn btn-line btn-sm" type="button" id="again">Start over</button></div>
       </div>
-      </div>
+
+      <figure class="c-photo">
+        <img src="assets/c1.jpg" alt="A letter board reading 'Difficult roads lead to beautiful destinations' beside a small potted plant" loading="lazy" />
+      </figure>
+
     </div>
-  </section>
 
-  <section class="band">
-    <div class="wrap split" style="align-items:start">
-      <div>
-        <p class="eyebrow">Visit</p>
-        <h2>Our office in North Wilmington</h2>
-        <p style="margin-top:14px;color:var(--ink-soft)"><span class="placeholder">Street address · parking and entrance notes · accessibility notes</span></p>
-        <p style="margin-top:12px;color:var(--ink-soft)">Therapy is available in person and virtually anywhere in Delaware. Massage, craniosacral therapy, and Reiki are in person.</p>
-      </div>
-      <div style="background:var(--sand);border-radius:24px;aspect-ratio:4/3;display:grid;place-items:center;text-align:center;padding:24px;color:var(--ink-soft)">Embedded Google Map<br />of the office goes here</div>
+    <div class="wrap">
+      <p class="note" data-n="1"><span><b>Short and calm:</b> four questions instead of an email link, so the office can reply with the right service. A regular Squarespace form isn't a HIPAA-secure channel, so the form asks people to leave out health details.</span></p>
+      <p class="c-crisis">Not for emergencies. If you're in crisis, call or text <a href="tel:988">988</a> or call 911.</p>
     </div>
   </section>
 </main>
@@ -189,8 +123,8 @@
   <div class="wrap">
     <div class="foot">
       <div><h4>Embodied Counseling &amp; Wellness</h4><p>Trauma-informed therapy, massage, craniosacral therapy and Reiki in North Wilmington, DE.</p></div>
-      <div><h4>Services</h4><ul><li><a href="index.html#services">Therapy</a></li><li><a href="massage.html">Massage &amp; Craniosacral</a></li><li><a href="index.html#services">Reiki</a></li></ul></div>
-      <div><h4>Contact</h4><ul><li><span class="placeholder">Street address</span></li><li>302-797-1233</li><li>info@embodiedcw.com</li></ul></div>
+      <div><h4>Services</h4><ul><li><a href="index.html#services">Therapy</a></li><li><a href="massage.html">Massage &amp; Craniosacral</a></li><li><a href="index.html#services">Reiki</a></li><li><a href="team.html">Our team</a></li></ul></div>
+      <div><h4><a href="contact.html">Contact</a></h4><ul><li><a href="contact.html">Send us a message</a></li><li><a href="tel:+13027971233">302-797-1233</a></li><li><a href="mailto:info@embodiedcw.com">info@embodiedcw.com</a></li><li><span class="placeholder">Street address</span></li></ul></div>
       <div><h4>If you need help now</h4><ul><li>Call or text <b>988</b>, Suicide &amp; Crisis Lifeline</li><li>National Maternal Mental Health Hotline: 1-833-TLC-MAMA</li></ul></div>
     </div>
     <div class="fine"><span>© Embodied Counseling &amp; Wellness</span><span>Concept mockup by Werth Design · werth.design</span></div>

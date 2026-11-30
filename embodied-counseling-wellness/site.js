@@ -47,4 +47,31 @@
       });
     });
   });
+  // ---- Motion: reveal blocks as they scroll into view (skipped for reduced motion) ----
+  var SEL = '.group-head, .cards > *, .team-grid > *, .compare > *, .tiles > *, .phases > *, .strip, .split > *, .ticks, details, blockquote, .issues, .ba > *, .c-intro, .form-col, .c-photo, main section .center, .chips, .opt-list';
+  function showAll() { document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); }); }
+  try {
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var items = [].slice.call(document.querySelectorAll(SEL)).filter(function (el) { return !el.closest('.hero'); });
+    items.forEach(function (el) {
+      el.classList.add('reveal');
+      var sibs = [].filter.call(el.parentNode.children, function (c) { return c.matches(SEL); });
+      var i = sibs.indexOf(el);
+      if (i > 0) el.style.setProperty('--d', Math.min(i * 0.08, 0.4) + 's');
+    });
+    if (still || !('IntersectionObserver' in window)) { showAll(); }
+    else {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+      items.forEach(function (el) { io.observe(el); });
+    }
+  } catch (e) { showAll(); }
+  setTimeout(function () { if (!document.querySelector('.reveal.in')) showAll(); }, 4000); // never leave the page blank
+
+  var header = document.querySelector('header.site');
+  if (header) {
+    var onScroll = function () { header.classList.toggle('scrolled', window.scrollY > 8); };
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  }
 })();
