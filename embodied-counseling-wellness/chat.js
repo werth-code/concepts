@@ -9,6 +9,7 @@
    - booking and contact hand off to the real booking flow and the contact form. */
 (function () {
   "use strict";
+  if (/[?&]shot=1/.test(location.search)) return; // clean screenshots for the before/after slider
 
   // ---- Worker connection --------------------------------------------------
   // AI_LIVE stays false until the Worker has an "ecw" persona (see the
@@ -75,7 +76,7 @@
       a: "Our team includes licensed counselors, a massage therapist, a craniosacral therapist and a Reiki practitioner. You can <a href='team.html'>browse the team</a> and filter by service, and each profile has its own Book button.",
       c: ["Help me choose", "How do I book?"] },
     { k: ["first session", "what to expect", "first time", "nervous", "first visit"],
-      a: "It's natural to feel unsure. Every session at ECW is guided by your comfort and consent: you set the pace, and you can pause or change anything at any time. Your provider will start by asking what you're hoping for.",
+      a: "It's natural to feel unsure. Every session at ECW is guided by your comfort and consent: you set the pace, and you can pause or change anything at any time. Your provider will start by asking what you're hoping for. <a href='first-visit.html'>What to expect at your first visit</a>.",
       c: ["Help me choose", "How do I book?"] },
     { k: ["contact the office", "contact", "call", "phone", "email", "talk to someone", "human", "person", "callback", "call back"],
       a: "You can reach the office at " + PHONE + ", info@embodiedcw.com, or through the " + CONTACT + ", which asks a few quick questions so they can match you well.",

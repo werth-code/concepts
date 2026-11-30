@@ -1,4 +1,4 @@
-// Concept-site helpers: notes toggle, mobile menu, booking demo dialog, team filter.
+// Concept-site helpers: notes toggle, mobile menu, team filter, motion.
 (function () {
   var KEY = 'ecw-notes';
   var body = document.body;
@@ -23,18 +23,7 @@
     menu.setAttribute('aria-expanded', open);
   });
 
-  // Booking buttons: on the live site each opens SimplePractice with the service chosen.
-  var dlg = document.createElement('dialog');
-  dlg.innerHTML = '<h3>Book: <span></span></h3><p>On the live site this button opens the SimplePractice booking window, styled to match, with this service already chosen where SimplePractice supports it.</p><div class="actions"><a class="btn btn-dark btn-sm" href="https://embodiedcw.clientsecure.me" target="_blank" rel="noopener">Open the current client portal</a><button class="btn btn-line btn-sm" value="close">Close</button></div>';
-  body.appendChild(dlg);
-  dlg.querySelector('button').addEventListener('click', function () { dlg.close(); });
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-book]');
-    if (!b) return;
-    e.preventDefault();
-    dlg.querySelector('h3 span').textContent = b.getAttribute('data-book') || 'a session';
-    if (dlg.showModal) dlg.showModal(); else location.href = 'https://embodiedcw.clientsecure.me';
-  });
+  // Booking buttons are handled by booking.js (mock booking flow).
 
   // Team filter
   var chips = document.querySelectorAll('.chips button');
@@ -80,4 +69,38 @@
     var onScroll = function () { header.classList.toggle('scrolled', window.scrollY > 8); };
     window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
   }
+
+  // ---- Before/after slider (improvements page) ----
+  document.querySelectorAll('.ba-slider').forEach(function (s) {
+    var range = s.querySelector('.ba-range');
+    var set = function (v) { s.style.setProperty('--pos', v + '%'); range.value = v; };
+    range.addEventListener('input', function () { set(range.value); });
+    var tabs = s.parentNode.querySelectorAll('[data-ba]');
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () {
+        tabs.forEach(function (x) { x.setAttribute('aria-selected', x === t); });
+        var k = t.getAttribute('data-ba');
+        s.classList.add('swap');
+        setTimeout(function () {
+          s.querySelector('.ba-after').src = 'assets/ba-new-' + k + '.webp';
+          s.querySelector('.ba-before').src = 'assets/ba-live-' + k + '.webp';
+          setTimeout(function () { s.classList.remove('swap'); }, 60);
+        }, 200);
+      });
+    });
+    // A one-time sweep hints that the handle can move.
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        if (!es[0].isIntersecting) return; io.disconnect();
+        var t0 = null;
+        var step = function (ts) {
+          if (!t0) t0 = ts; var p = Math.min((ts - t0) / 1400, 1);
+          var v = 50 + 30 * Math.sin(p * Math.PI * 2) * (1 - p);
+          set(Math.round(v)); if (p < 1) requestAnimationFrame(step); else set(50);
+        };
+        requestAnimationFrame(step);
+      }, { threshold: 0.5 });
+      io.observe(s);
+    }
+  });
 })();
