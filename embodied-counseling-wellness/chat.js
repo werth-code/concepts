@@ -105,7 +105,7 @@
     ".ecw-head small{color:#D8CBB7;font-size:12px}" +
     ".ecw-badge{font-size:10px;letter-spacing:.08em;text-transform:uppercase;background:#7E8F78;color:#fff;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:2px;font-family:'PT Serif',serif}" +
     ".ecw-close{margin-left:auto;background:none;border:0;color:#FBF7EF;font-size:22px;cursor:pointer;line-height:1;padding:4px 8px}" +
-    ".ecw-log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}" +
+    ".ecw-log{flex:1;overflow-y:auto;padding:16px 16px 20px;display:flex;flex-direction:column;gap:10px;position:relative;scroll-behavior:smooth;min-height:0}" +
     ".ecw-msg{max-width:86%;padding:10px 14px;border-radius:16px;font-size:14.5px;line-height:1.5}" +
     ".ecw-bot{background:#fff;border:1px solid #E4D9C8;border-bottom-left-radius:6px;align-self:flex-start}" +
     ".ecw-user{background:#2F241B;color:#FBF7EF;border-bottom-right-radius:6px;align-self:flex-end}" +
@@ -114,8 +114,10 @@
     ".ecw-typing span{display:inline-block;width:6px;height:6px;margin:0 2px;border-radius:50%;background:#8A8078;animation:ecwb 1s infinite}" +
     ".ecw-typing span:nth-child(2){animation-delay:.15s}.ecw-typing span:nth-child(3){animation-delay:.3s}" +
     "@keyframes ecwb{0%,80%,100%{opacity:.3}40%{opacity:1}}" +
-    ".ecw-quick{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px}" +
-    ".ecw-chip{font:inherit;font-size:13px;background:#F7EEE0;border:1px solid #E4D9C8;border-radius:999px;padding:6px 12px;cursor:pointer;color:#231B18}" +
+    ".ecw-quick{display:flex;flex-wrap:nowrap;gap:6px;padding:10px 40px 10px 16px;overflow-x:auto;border-top:1px solid #EFE6D8;background:#FBF7EF;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent)}" +
+    ".ecw-quick:empty{display:none}.ecw-quick::-webkit-scrollbar{display:none}" +
+    ".ecw-chip{flex:none;white-space:nowrap;font:inherit;font-size:13px;background:#F7EEE0;border:1px solid #E4D9C8;border-radius:999px;padding:7px 13px;cursor:pointer;color:#231B18;animation:ecwIn .3s ease both}" +
+    "@keyframes ecwIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}" +
     ".ecw-chip:hover{background:#EFE3D0}" +
     ".ecw-form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid #E4D9C8;background:#fff}" +
     ".ecw-form input{flex:1;font:inherit;font-size:16px;border:1px solid #D8CBB7;border-radius:12px;padding:10px 12px;background:#FBF7EF;color:#231B18;min-width:0}" +
@@ -161,10 +163,22 @@
       b.addEventListener("click", function () { handle(label); });
       quick.appendChild(b);
     });
+    quick.scrollLeft = 0;
   }
+  // Keep the newest reply readable: show all of it, or its start if it is taller than the window.
+  function reveal(el) {
+    requestAnimationFrame(function () {
+      var maxScroll = log.scrollHeight - log.clientHeight;
+      log.scrollTop = Math.max(0, Math.min(el.offsetTop - 12, maxScroll));
+    });
+  }
+  // A mouse wheel scrolls the suggestion row sideways.
+  quick.addEventListener("wheel", function (e) {
+    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { quick.scrollLeft += e.deltaY; e.preventDefault(); }
+  }, { passive: false });
   function say(html, c, cls) {
     var t = typing();
-    setTimeout(function () { t.remove(); add("bot", html, cls); chips(c); }, reduce ? 100 : 450 + Math.min(html.length * 4, 700));
+    setTimeout(function () { t.remove(); var m = add("bot", html, cls); chips(c); reveal(m); }, reduce ? 100 : 450 + Math.min(html.length * 4, 700));
   }
 
   function norm(s) { return " " + String(s).toLowerCase().replace(/[^a-z0-9'\s-]+/g, " ").replace(/\s+/g, " ").trim() + " "; }
@@ -202,8 +216,8 @@
         var reply = res.ok && res.d && res.d.reply ? String(res.d.reply) : "";
         if (!reply) { convo.pop(); answerFromKB(text); return; }
         convo.push({ role: "assistant", content: reply });
-        add("bot", esc(reply).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/\n/g, "<br>"));
-        chips(DEFAULT_CHIPS);
+        var m = add("bot", esc(reply).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/\n/g, "<br>"));
+        chips(DEFAULT_CHIPS); reveal(m);
       })
       .catch(function () { if (!done) { done = true; clearTimeout(timer); t.remove(); convo.pop(); answerFromKB(text); } });
   }
