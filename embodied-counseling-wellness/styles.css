@@ -526,3 +526,9 @@ dialog.bk[open]{display:flex;animation:bkIn .3s cubic-bezier(.2,.7,.2,1) both}
 .ba-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
 .ba-slider:has(.ba-range:focus-visible) .ba-handle span{outline:2px solid #F3D9A4;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.ba-slider img,.ba-handle span{transition:none}}
+
+/* ---------- map ---------- */
+.map-wrap{position:relative;aspect-ratio:4/3;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:var(--sand);box-shadow:0 24px 50px -32px rgba(47,36,27,.45)}
+.map-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:saturate(.85) sepia(.06)}
+.map-link{position:absolute;left:14px;bottom:14px;background:rgba(251,247,239,.95);color:var(--ink);text-decoration:none;font-size:.88rem;padding:8px 14px;border-radius:999px;box-shadow:0 6px 16px rgba(35,27,24,.18);transition:background .2s ease}
+.map-link:hover{background:#fff}
