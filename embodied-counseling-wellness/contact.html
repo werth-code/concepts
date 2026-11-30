@@ -73,19 +73,34 @@
               <p class="err" id="e-phone"></p>
             </div>
           </div>
-          <div class="field">
-            <label for="f-service">I'm interested in</label>
-            <select id="f-service" name="service" required>
-              <option value="">Choose one…</option>
-              <option>Therapy</option>
-              <option>Perinatal mental health</option>
-              <option>Trauma therapy (EMDR / hypnosis)</option>
-              <option>Massage therapy</option>
-              <option>Craniosacral therapy</option>
-              <option>Reiki</option>
-              <option>Not sure yet</option>
-            </select>
-            <p class="err" id="e-service"></p>
+          <div class="f-row two">
+            <div class="field">
+              <label for="f-service">I'm interested in</label>
+              <select id="f-service" name="service" required>
+                <option value="">Choose one…</option>
+                <option>Therapy</option>
+                <option>Perinatal mental health</option>
+                <option>Trauma therapy (EMDR / hypnosis)</option>
+                <option>Massage therapy</option>
+                <option>Craniosacral therapy</option>
+                <option>Reiki</option>
+                <option>Not sure yet</option>
+              </select>
+              <p class="err" id="e-service"></p>
+            </div>
+            <div class="field">
+              <label for="f-provider">Provider <span class="optional">(optional)</span></label>
+              <select id="f-provider" name="provider">
+                <option value="">No preference</option>
+                <option value="casey" data-service="Therapy">Casey Obstfeld, LPCMH</option>
+                <option value="megan" data-service="Therapy">Megan Pennington, MA</option>
+                <option value="colby" data-service="Therapy">Colby Ball, LACMH</option>
+                <option value="caitlin" data-service="Perinatal mental health">Caitlin Harrison, LPCMH</option>
+                <option value="laura" data-service="Massage therapy">Laura Parker, LMT</option>
+                <option value="cst" data-service="Craniosacral therapy">Our craniosacral therapist</option>
+                <option value="jenn" data-service="Reiki">Jenn Demers (Reiki)</option>
+              </select>
+            </div>
           </div>
           <div class="field">
             <label for="f-msg">Message <span class="optional">(optional)</span></label>
@@ -100,7 +115,7 @@
         <div id="sent" class="form-card sent" hidden tabindex="-1">
           <div class="tick" aria-hidden="true">✓</div>
           <h2>Thank you, <span id="sent-name"></span>.</h2>
-          <p>We'll be in touch about <strong id="sent-service"></strong> within <span class="placeholder">1 business day</span>.</p>
+          <p><span id="sent-who">We'll</span> be in touch about <strong id="sent-service"></strong> within <span class="placeholder">1 business day</span>.</p>
           <p class="hint">Concept demo: nothing was sent or stored.</p>
           <div class="actions"><a class="btn btn-dark btn-sm" href="#book" data-book="a session">Book online now</a><button class="btn btn-line btn-sm" type="button" id="again">Send another</button></div>
         </div>
@@ -113,7 +128,7 @@
     </div>
 
     <div class="wrap">
-      <p class="note" data-n="1"><span><b>Short and calm:</b> four questions instead of an email link, so the office can reply with the right service. A regular Squarespace form isn't a HIPAA-secure channel, so the form asks people to leave out health details.</span></p>
+      <p class="note" data-n="1"><span><b>Short and calm:</b> a few short questions instead of an email link, including an optional provider choice that fills in automatically from each team member's card, so the office can reply with the right service. A regular Squarespace form isn't a HIPAA-secure channel, so the form asks people to leave out health details.</span></p>
       <p class="c-crisis">Not for emergencies. If you're in crisis, call or text <a href="tel:988">988</a> or call 911.</p>
     </div>
   </section>
