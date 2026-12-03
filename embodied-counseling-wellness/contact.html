@@ -42,7 +42,7 @@
     <a class="logo" href="index.html"><img src="assets/logo.png" alt="Embodied Counseling and Wellness" width="600" height="231" /></a>
     <ul>
       <li class="has-sub"><a href="index.html#services">Services<span class="caret" aria-hidden="true">▾</span></a>
-        <ul class="sub"><li class="grp" aria-hidden="true">Counseling &amp; Therapy</li><li><a href="individual-therapy.html">Individual Therapy</a></li><li><a href="perinatal.html">Perinatal Mental Health</a></li><li><a href="trauma-therapy.html">Trauma Therapy: EMDR &amp; Hypnosis</a></li><li class="grp" aria-hidden="true">Body &amp; Energy Work</li><li><a href="massage.html">Massage Therapy</a></li><li><a href="craniosacral.html">Craniosacral Therapy</a></li><li><a href="reiki.html">Reiki &amp; Energy Healing</a></li></ul></li>
+        <ul class="sub"><li class="grp" aria-hidden="true">Counseling &amp; Therapy</li><li><a href="individual-therapy.html">Individual Therapy</a></li><li><a href="trauma-therapy.html">Specialized Trauma Therapy</a></li><li class="grp" aria-hidden="true">Body &amp; Energy Work</li><li><a href="massage.html">Massage Therapy</a></li><li><a href="craniosacral.html">Craniosacral Therapy</a></li><li><a href="reiki.html">Reiki &amp; Energy Healing</a></li></ul></li>
       <li><a href="team.html">Our Team</a></li>
       <li><a href="first-visit.html">First Visit</a></li>
       <li><a href="faq.html">FAQ</a></li>
@@ -71,7 +71,7 @@
             <ul class="cc-list">
               <li><span class="cc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span><small>Call or text</small><a href="tel:+13027971233">302-797-1233</a></span></li>
               <li><span class="cc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><small>Email</small><a href="mailto:info@embodiedcw.com">info@embodiedcw.com</a></span></li>
-              <li><span class="cc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><small>Office</small><span class="placeholder">Street address, North Wilmington, DE</span></span></li>
+              <li><span class="cc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><small>Office</small>900 Philadelphia Pike<br />Wilmington, DE 19809</span></li>
             </ul>
           </div>
           <div class="cc-book">
@@ -86,7 +86,7 @@
           <form id="inquiry" class="form-card" novalidate>
             <div class="cc-form-head">
               <h2>Send a message</h2>
-              <p>We usually reply within <span class="placeholder">1 business day</span>.</p>
+              <p>For therapy, share your preferred times and clinician and we'll be in touch. We usually reply within 2 business days.</p>
             </div>
             <div class="field">
               <label for="f-name">Your name</label>
@@ -111,8 +111,7 @@
                 <select id="f-service" name="service" required>
                   <option value="">Choose one…</option>
                   <option>Therapy</option>
-                  <option>Perinatal mental health</option>
-                  <option>Trauma therapy (EMDR / hypnosis)</option>
+                                    <option>Specialized trauma therapy</option>
                   <option>Massage therapy</option>
                   <option>Craniosacral therapy</option>
                   <option>Reiki</option>
@@ -127,13 +126,26 @@
                   <option value="casey" data-service="Therapy">Casey Obstfeld, LPCMH</option>
                   <option value="megan" data-service="Therapy">Megan Pennington, MA</option>
                   <option value="colby" data-service="Therapy">Colby Ball, LACMH</option>
-                  <option value="caitlin" data-service="Perinatal mental health">Caitlin Harrison, LPCMH</option>
-                  <option value="laura" data-service="Massage therapy">Laura Parker, LMT</option>
-                  <option value="cst" data-service="Craniosacral therapy">Our craniosacral therapist</option>
+                  <option value="lizzie" data-service="Therapy">Lizzie Brown</option>
+                  <option value="cybele" data-service="Massage therapy">Cybèle Brenner-West (massage &amp; craniosacral)</option>
                   <option value="jenn" data-service="Reiki">Jenn Demers (Reiki)</option>
                 </select>
               </div>
             </div>
+            <fieldset class="field pref">
+              <legend>Preferred times <span class="optional">(optional)</span></legend>
+              <div class="pills">
+                <label><input type="checkbox" name="when" value="Weekday mornings" /> Weekday mornings</label>
+                <label><input type="checkbox" name="when" value="Weekday afternoons" /> Weekday afternoons</label>
+                <label><input type="checkbox" name="when" value="Evenings" /> Evenings</label>
+                <label><input type="checkbox" name="when" value="Weekends" /> Weekends</label>
+              </div>
+              <div class="pills" style="margin-top:8px">
+                <label><input type="radio" name="visit" value="In person" /> In person</label>
+                <label><input type="radio" name="visit" value="Virtual" /> Virtual</label>
+                <label><input type="radio" name="visit" value="Either" checked /> Either</label>
+              </div>
+            </fieldset>
             <div class="field">
               <label for="f-msg">Message <span class="optional">(optional)</span></label>
               <textarea id="f-msg" name="message" rows="4" maxlength="800" aria-describedby="msg-hint" placeholder="What would you like help with? A sentence or two is plenty."></textarea>
@@ -149,7 +161,7 @@
           <div id="sent" class="form-card sent" hidden tabindex="-1">
             <div class="tick" aria-hidden="true">✓</div>
             <h2>Thank you, <span id="sent-name"></span>.</h2>
-            <p>We'll be in touch about <strong id="sent-service"></strong> within <span class="placeholder">1 business day</span>.</p>
+            <p>We'll be in touch about <strong id="sent-service"></strong> within 2 business days.</p>
             <p class="hint">Concept demo: nothing was sent or stored.</p>
             <div class="actions"><a class="btn btn-dark btn-sm" href="#book" data-book="a session">Book online now</a><button class="btn btn-line btn-sm" type="button" id="again">Send another</button></div>
           </div>
@@ -171,12 +183,12 @@
       <div class="foot-cta"><a class="btn btn-light btn-sm" href="#book" data-book="a session">Book a session</a><a class="btn btn-ghost btn-sm" href="contact.html">Send a message</a></div>
     </div>
     <div class="foot">
-      <div><h4>Therapy</h4><ul><li><a href="individual-therapy.html">Individual Therapy</a></li><li><a href="perinatal.html">Perinatal Mental Health</a></li><li><a href="trauma-therapy.html">Trauma Therapy: EMDR &amp; Hypnosis</a></li></ul></div>
+      <div><h4>Therapy</h4><ul><li><a href="individual-therapy.html">Individual Therapy</a></li><li><a href="trauma-therapy.html">Specialized Trauma Therapy</a></li></ul></div>
       <div><h4>Body &amp; energy</h4><ul><li><a href="massage.html">Massage Therapy</a></li><li><a href="craniosacral.html">Craniosacral Therapy</a></li><li><a href="reiki.html">Reiki &amp; Energy Healing</a></li></ul></div>
       <div><h4>Practice</h4><ul><li><a href="team.html">Our team</a></li><li><a href="first-visit.html">Your first visit</a></li><li><a href="faq.html">FAQ &amp; rates</a></li><li><a href="faq.html#good-faith-estimate">Good Faith Estimate</a></li><li><a href="careers.html">Careers</a></li><li><a href="https://embodiedcw.clientsecure.me">Client portal</a></li></ul></div>
-      <div><h4>Contact</h4><ul class="foot-contact"><li><a href="tel:+13027971233">302-797-1233</a></li><li><a href="mailto:info@embodiedcw.com">info@embodiedcw.com</a></li><li><span class="placeholder">Street address, Wilmington, DE</span></li><li><a href="https://www.instagram.com/embodiedcw/">Instagram</a></li></ul></div>
+      <div><h4>Contact</h4><ul class="foot-contact"><li><a href="tel:+13027971233">302-797-1233</a></li><li><a href="mailto:info@embodiedcw.com">info@embodiedcw.com</a></li><li>900 Philadelphia Pike<br />Wilmington, DE 19809</li><li><a href="https://www.instagram.com/embodiedcw/">Instagram</a></li></ul></div>
     </div>
-    <div class="foot-help"><strong>Need help now?</strong> Call or text <a href="tel:988">988</a> (Suicide &amp; Crisis Lifeline) <span aria-hidden="true">·</span> Pregnancy &amp; postpartum: <a href="tel:18338526262">1-833-TLC-MAMA</a> <span aria-hidden="true">·</span> Emergency: 911</div>
+    <div class="foot-help"><strong>Need help now?</strong> Call or text <a href="tel:988">988</a> (Suicide &amp; Crisis Lifeline) <span aria-hidden="true">·</span> Emergency: 911</div>
     <div class="fine"><span>© Embodied Counseling &amp; Wellness · North Wilmington, DE</span><span>Concept mockup by Werth Design · werth.design</span></div>
   </div>
 </footer>

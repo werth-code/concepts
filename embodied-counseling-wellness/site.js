@@ -103,4 +103,13 @@
       io.observe(s);
     }
   });
+
+  // Copy buttons for code samples (improvements page)
+  document.querySelectorAll('.copy-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var el = document.getElementById(b.getAttribute('data-copy')); if (!el) return;
+      var done = function () { var o = b.textContent; b.textContent = 'Copied ✓'; setTimeout(function () { b.textContent = o; }, 1600); };
+      if (navigator.clipboard) navigator.clipboard.writeText(el.textContent).then(done, function () {});
+    });
+  });
 })();

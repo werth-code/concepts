@@ -5,22 +5,21 @@
   "use strict";
 
   var THERAPY_OPTS = [{ l: "Initial evaluation (new clients)", p: 160 }, { l: "60-minute session", p: 140 }, { l: "45-minute session", p: 100 }];
+  // Therapy is by request (waitlist): those choices go to the contact form with the clinician prefilled.
   var SERVICES = [
-    { id: "therapy", name: "Individual Therapy", group: "Therapy", pros: ["casey", "megan", "colby", "caitlin"], virtual: true, opts: THERAPY_OPTS },
-    { id: "perinatal", name: "Perinatal Mental Health", group: "Therapy", pros: ["caitlin"], virtual: true, opts: THERAPY_OPTS },
-    { id: "trauma", name: "Trauma Therapy (EMDR / Hypnosis)", group: "Therapy", pros: ["casey", "megan", "colby"], virtual: true, opts: THERAPY_OPTS },
-    { id: "massage", name: "Massage Therapy", group: "Body & energy", pros: ["laura"], opts: [{ l: "60 minutes", p: 100 }, { l: "90 minutes", p: 140 }] },
-    { id: "cst", name: "Craniosacral Therapy", group: "Body & energy", pros: ["cst", "laura"], opts: [{ l: "Craniosacral session", p: null }] },
+    { id: "therapy", name: "Individual Therapy", group: "Therapy", request: "Therapy", pros: ["casey", "megan", "colby", "lizzie"], virtual: true, opts: THERAPY_OPTS },
+    { id: "trauma", name: "Specialized Trauma Therapy", group: "Therapy", request: "Trauma", pros: ["casey", "megan", "colby"], virtual: true, opts: THERAPY_OPTS },
+    { id: "massage", name: "Massage Therapy", group: "Body & energy", pros: ["cybele"], opts: [{ l: "60 minutes", p: 100 }, { l: "90 minutes", p: 140 }] },
+    { id: "cst", name: "Craniosacral Therapy", group: "Body & energy", pros: ["cybele"], opts: [{ l: "Craniosacral session", p: null }] },
     { id: "reiki", name: "Reiki", group: "Body & energy", pros: ["jenn"], opts: [{ l: "45–60 minutes", p: 100 }] }
   ];
   var PROS = {
     casey: { n: "Casey Obstfeld, LPCMH", f: "Casey", img: "p-casey.webp" },
     megan: { n: "Megan Pennington, MA", f: "Megan", img: "p-megan.webp" },
     colby: { n: "Colby Ball, LACMH", f: "Colby", img: "p-colby.webp" },
-    caitlin: { n: "Caitlin Harrison, LPCMH", f: "Caitlin", img: "p-caitlin.webp" },
-    laura: { n: "Laura Parker, LMT", f: "Laura", img: "p-laura.webp" },
-    jenn: { n: "Jenn Demers", f: "Jenn", img: "p-jenn.webp" },
-    cst: { n: "Craniosacral therapist", f: "our craniosacral therapist", img: "" }
+    lizzie: { n: "Lizzie Brown", f: "Lizzie", img: "", ini: "LB" },
+    cybele: { n: "Cybèle Brenner-West", f: "Cybèle", img: "", ini: "CW" },
+    jenn: { n: "Jenn Demers", f: "Jenn", img: "p-jenn.webp" }
   };
   var TIMES = ["9:00 AM", "10:00 AM", "11:30 AM", "1:00 PM", "2:30 PM", "4:00 PM", "5:30 PM", "6:30 PM"];
   var DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -46,15 +45,14 @@
 
   function parse(label) {
     var l = (label || "").toLowerCase(), s = null, p = null;
-    if (/perinatal|postpartum/.test(l)) s = "perinatal";
-    else if (/trauma|emdr|hypnosis/.test(l)) s = "trauma";
+    if (/trauma|emdr|hypnosis/.test(l)) s = "trauma";
     else if (/massage or|bodywork/.test(l)) s = null;
     else if (/cranio/.test(l)) s = "cst";
     else if (/massage/.test(l)) s = "massage";
     else if (/reiki/.test(l)) s = "reiki";
     else if (/therapy/.test(l)) s = "therapy";
-    Object.keys(PROS).forEach(function (k) { if (k !== "cst" && l.indexOf(PROS[k].f.toLowerCase()) > -1) p = k; });
-    if (p && !s) s = { laura: "massage", jenn: "reiki", caitlin: "therapy" }[p] || "therapy";
+    Object.keys(PROS).forEach(function (k) { if (l.indexOf(PROS[k].f.toLowerCase()) > -1) p = k; });
+    if (p && !s) s = { cybele: "massage", jenn: "reiki" }[p] || "therapy";
     return { s: s, p: p };
   }
 
@@ -81,7 +79,7 @@
     var html = Object.keys(groups).map(function (g) {
       return "<p class='bk-group'>" + esc(g) + "</p><div class='bk-grid'>" + groups[g].map(function (s) {
         return "<button type='button' class='bk-opt" + (st.service === s.id ? " sel" : "") + "' data-svc='" + s.id + "'><strong>" + esc(s.name) + "</strong><small>" +
-          (s.virtual ? "In person or virtual" : "In person") + "</small></button>";
+          (s.request ? "By request · in person or virtual" : "Book online · in person") + "</small></button>";
       }).join("") + "</div>";
     }).join("");
     frame(0, "What would you like to book?", html);
@@ -92,9 +90,9 @@
     var s = svc();
     var list = s.pros.length > 1 ? ["any"].concat(s.pros) : s.pros;
     var html = "<p class='bk-sub'>" + esc(s.name) + "</p><div class='bk-grid'>" + list.map(function (k) {
-      var p = PROS[k], img = k === "any" ? "<span class='bk-ava any'>★</span>" : p.img ? "<img class='bk-ava' src='assets/" + p.img + "' alt='' />" : "<span class='bk-ava any'>+</span>";
+      var p = PROS[k], img = k === "any" ? "<span class='bk-ava any'>★</span>" : p.img ? "<img class='bk-ava' src='assets/" + p.img + "' alt='' />" : "<span class='bk-ava any'>" + p.ini + "</span>";
       var name = k === "any" ? "First available" : p.n;
-      var sub = k === "any" ? "Soonest opening with any of our team" : k === "cst" ? "New specialist" : "View openings";
+      var sub = k === "any" ? "Soonest opening with any of our team" : "View openings";
       return "<button type='button' class='bk-opt bk-pro" + (st.pro === k ? " sel" : "") + "' data-pro='" + k + "'>" + img + "<span><strong>" + esc(name) + "</strong><small>" + sub + "</small></span></button>";
     }).join("") + "</div>";
     frame(1, "Who would you like to see?", html, back("service"));
@@ -177,6 +175,7 @@
     dlg.addEventListener("click", function (e) {
       if (e.target === dlg) { dlg.close(); return; }
       var b = e.target.closest("button"); if (!b || b.disabled) return;
+      if (b.dataset.svc && toRequest(b.dataset.svc, null)) return;
       if (b.dataset.svc) { st.service = b.dataset.svc; st.pro = null; st.opt = null; st.time = null; var s = svc(); if (s.pros.length === 1) { st.pro = s.pros[0]; stepTime(); } else stepProvider(); }
       else if (b.dataset.pro) { st.pro = b.dataset.pro; st.time = null; stepTime(); }
       else if (b.dataset.opt) { st.opt = +b.dataset.opt; stepTime(); }
@@ -195,9 +194,17 @@
     });
   }
 
+  function toRequest(service, pro) {
+    var s = SERVICES.filter(function (x) { return x.id === service; })[0];
+    if (!s || !s.request) return false;
+    location.href = "contact.html?service=" + encodeURIComponent(s.request) + (pro ? "&provider=" + pro : "");
+    return true;
+  }
+
   function open(label) {
-    if (!dlg) build();
     var r = parse(label);
+    if (toRequest(r.s, r.p)) return;
+    if (!dlg) build();
     st = { service: r.s, pro: r.p, opt: null, day: null, time: null };
     if (st.service && st.pro) stepTime();
     else if (st.service) { if (svc().pros.length === 1) { st.pro = svc().pros[0]; stepTime(); } else stepProvider(); }

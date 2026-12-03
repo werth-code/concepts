@@ -574,3 +574,31 @@ textarea::placeholder{color:#A89C90}
   .cc-side{padding:22px 18px}
   .cc-submit .btn{width:100%}
 }
+
+/* ---------- Casey's round 1 edits ---------- */
+.subhead{font-family:var(--disp);font-size:clamp(1.2rem,2vw,1.5rem);color:var(--ink-soft);margin-top:8px}
+.group-2 .cards{grid-template-columns:repeat(2,1fr)}
+.group-2 .card>img{aspect-ratio:16/8}
+.avatar-init{font-family:var(--disp);color:var(--ink);background:var(--sand-2);display:grid;place-items:center;letter-spacing:.02em}
+.avatar-stack .avatar-init{width:68px;height:68px;border-radius:50%;border:3px solid #fff;margin-left:-14px;font-size:1.2rem}
+.soon{font-size:.85rem;color:var(--ink-soft);font-style:italic}
+.req-note{margin-top:14px;font-size:.92rem;color:var(--ink-soft);max-width:520px}
+@media (max-width:900px){.group-2 .cards{grid-template-columns:1fr 1fr}}
+@media (max-width:720px){.group-2 .cards{grid-template-columns:1fr}}
+.feature-pro{max-width:760px}
+/* contact: preferred-times pills */
+.pref{border:0;padding:0;margin:0;min-width:0}
+.pref legend{font-size:.92rem;font-weight:700;margin-bottom:8px;padding:0}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills label{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;background:var(--cream);border:1px solid #D8CBB7;border-radius:999px;padding:7px 14px;cursor:pointer;transition:background .2s ease,border-color .2s ease}
+.pills input{width:auto;padding:0;margin:0;accent-color:var(--brown)}
+.pills label:has(input:checked){background:var(--sand-2);border-color:var(--brown)}
+/* SimplePractice before/after */
+.sp-demo{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.sp-before{display:inline-block;padding:6px 12px;color:#1371C8;background:#fff;border:1px solid #1371C8;border-radius:4px;font:600 14px/1.4 -apple-system,"Helvetica Neue",Arial,sans-serif;text-decoration:none}
+.sp-after{display:inline-block;padding:18px 35px;color:#231B18;background:#F7EEE0;border:0;border-radius:15px;font:400 16px/1 "PT Serif",Georgia,serif;text-decoration:none}
+.sp-after.dark{background:#2F241B;color:#FBF7EF}
+.code-wrap{position:relative;margin-top:10px}
+.code-wrap pre{margin-top:0;white-space:pre-wrap;word-break:break-all;padding-right:120px}
+.copy-btn{position:absolute;top:10px;right:10px}
+@media (max-width:720px){.code-wrap pre{padding-right:20px;padding-top:56px}}

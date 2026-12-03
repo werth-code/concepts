@@ -65,8 +65,8 @@
       <div class="side-card" style="margin-top:28px">
         <h3>Every page in this concept</h3>
         <div class="job-cols" style="margin-top:6px">
-          <ul><li><a class="link" href="index.html">Home</a></li><li><a class="link" href="individual-therapy.html">Individual Therapy</a></li><li><a class="link" href="perinatal.html">Perinatal Mental Health</a></li><li><a class="link" href="trauma-therapy.html">Trauma Therapy: EMDR &amp; Hypnosis</a></li><li><a class="link" href="massage.html">Massage Therapy</a></li><li><a class="link" href="craniosacral.html">Craniosacral Therapy (new)</a></li><li><a class="link" href="reiki.html">Reiki &amp; Energy Healing</a></li></ul>
-          <ul><li><a class="link" href="team.html">Our Team</a> · <a class="link" href="casey.html">Casey</a> · <a class="link" href="megan.html">Megan</a> · <a class="link" href="colby.html">Colby</a> · <a class="link" href="caitlin.html">Caitlin</a> · <a class="link" href="laura.html">Laura</a> · <a class="link" href="jenn.html">Jenn</a></li><li><a class="link" href="first-visit.html">Your First Visit</a></li><li><a class="link" href="faq.html">FAQ, Rates, Insurance &amp; Good Faith Estimate</a></li><li><a class="link" href="contact.html">Contact</a></li><li><a class="link" href="careers.html">Careers</a></li><li><a class="link" href="improvements.html">Improvements (this page)</a></li></ul>
+          <ul><li><a class="link" href="index.html">Home</a></li><li><a class="link" href="individual-therapy.html">Individual Therapy</a></li><li><a class="link" href="trauma-therapy.html">Specialized Trauma Therapy</a></li><li><a class="link" href="massage.html">Massage Therapy</a></li><li><a class="link" href="craniosacral.html">Craniosacral Therapy (new)</a></li><li><a class="link" href="reiki.html">Reiki &amp; Energy Healing</a></li></ul>
+          <ul><li><a class="link" href="team.html">Our Team</a> · <a class="link" href="casey.html">Casey</a> · <a class="link" href="megan.html">Megan</a> · <a class="link" href="colby.html">Colby</a> · <a class="link" href="jenn.html">Jenn</a></li><li><a class="link" href="first-visit.html">Your First Visit</a></li><li><a class="link" href="faq.html">FAQ, Rates, Insurance &amp; Good Faith Estimate</a></li><li><a class="link" href="contact.html">Contact</a></li><li><a class="link" href="careers.html">Careers</a></li><li><a class="link" href="improvements.html">Improvements (this page)</a></li></ul>
         </div>
       </div>
       <p style="margin-top:18px;color:var(--ink-soft);font-size:.92rem">Tip: the blue numbered notes on each concept page explain each change. Use "Hide improvement notes" in the top bar to see the clean version.</p>
@@ -98,29 +98,29 @@
     <div class="wrap">
       <p class="eyebrow">Fix #1 · Online booking</p>
       <h2>Make the SimplePractice button match the site</h2>
-      <p class="lead" style="margin-top:14px">The SimplePractice embed brings its own styling: a <code>&lt;style&gt;</code> block plus a <code>spwidget-button</code> class. Those override the site's look. Remove them and give the button the same Squarespace classes the other buttons already use.</p>
+      <p class="lead" style="margin-top:14px">SimplePractice's embed code carries its own <code>&lt;style&gt;</code> block: blue text, a thin blue border, small bold Arial-style type. That's why it looks out of place. The fix is to change <strong>only that style block</strong>. Everything else in the code (the link, every <code>data-spwidget-…</code> setting, and the script line) stays exactly as SimplePractice provides it.</p>
       <div class="ba" style="margin-top:32px">
         <div>
-          <p class="eyebrow" style="margin-bottom:16px">Before (illustration)</p>
-          <span class="fake-sp">Request appointment</span>
-          <p style="margin-top:16px;color:var(--ink-soft);font-size:.95rem">The widget's own font, color, and corners, so it looks like it belongs to a different website.</p>
+          <p class="eyebrow" style="margin-bottom:16px">Before: the widget's default style</p>
+          <div class="sp-demo"><a class="sp-before" href="#" tabindex="-1" aria-hidden="true" onclick="return false">Request Appointment</a></div>
+          <p style="margin-top:16px;color:var(--ink-soft);font-size:.95rem">Exactly the styling in the current embed code.</p>
         </div>
         <div>
-          <p class="eyebrow" style="margin-bottom:16px">After</p>
-          <div class="actions"><a class="btn btn-light" href="#book" data-book="a session">Book a session</a><a class="btn btn-dark" href="#book" data-book="a session">Book a session</a></div>
-          <p style="margin-top:16px;color:var(--ink-soft);font-size:.95rem">The site's own button: PT Serif 16px, 15px corners, cream #F7EEE0 or brown #2F241B.</p>
+          <p class="eyebrow" style="margin-bottom:16px">After: restyled to match</p>
+          <div class="sp-demo"><a class="sp-after" href="#" tabindex="-1" aria-hidden="true" onclick="return false">Request Appointment</a> <a class="sp-after dark" href="#" tabindex="-1" aria-hidden="true" onclick="return false">Request Appointment</a></div>
+          <p style="margin-top:16px;color:var(--ink-soft);font-size:.95rem">Same font, color, size, and rounded corners as the site's own buttons. Cream for light sections, brown for photos or cream backgrounds.</p>
         </div>
       </div>
-<pre>&lt;!-- Squarespace Code block. Delete SimplePractice's &lt;style&gt;…&lt;/style&gt; first. --&gt;
-&lt;div class="sqs-block-button-container sqs-block-button-container--center"&gt;
-  &lt;a href="https://embodiedcw.clientsecure.me"
-     class="sqs-block-button-element--medium sqs-button-element--primary sqs-block-button-element"
-     data-spwidget-…="(keep every data-spwidget attribute exactly as SimplePractice gave it)"&gt;
-    Book a session
-  &lt;/a&gt;
-&lt;/div&gt;
-&lt;script src="(keep SimplePractice's script line unchanged)"&gt;&lt;/script&gt;</pre>
-      <p style="margin-top:14px;color:var(--ink-soft);font-size:.92rem">Fallback: leave the embed alone and add Custom CSS that sets <code>.spwidget-button</code> to the same colors, font, and corners with <code>!important</code>.</p>
+      <h3 style="margin-top:36px;font-size:1.3rem">Ready to paste: your embed code, restyled</h3>
+      <p style="color:var(--ink-soft);margin-top:6px">In Squarespace, add a <strong>Code</strong> block where the button should go, paste this in, and save. Only the <code>&lt;style&gt;</code> line differs from what SimplePractice gave you.</p>
+      <div class="code-wrap"><button type="button" class="btn btn-light btn-sm copy-btn" data-copy="sp-code">Copy code</button><pre id="sp-code">&lt;!-- Start SimplePractice Appointment-Request Widget Embed Code --&gt;
+&lt;style&gt;.spwidget-button-wrapper{text-align:center}.spwidget-button{display:inline-block;padding:18px 35px;color:#231B18;background:#F7EEE0;border:0;border-radius:15px;font-family:&quot;PT Serif&quot;,Georgia,serif;font-size:16px;font-weight:400;line-height:1;text-decoration:none;transition:background .2s ease}.spwidget-button:hover{background:#EFE3D0;color:#231B18}.spwidget-button:active{color:#231B18 !important;box-shadow:none}&lt;/style&gt;
+&lt;div class=&quot;spwidget-button-wrapper&quot;&gt;&lt;a href=https://embodiedcw.clientsecure.me class=&quot;spwidget-button&quot; data-spwidget-scope-id=&quot;abd0fd06-c269-47f5-9da2-5a8c0b9cb134&quot; data-spwidget-scope-uri=&quot;embodiedcw&quot; data-spwidget-application-id=&quot;7c72cb9f9a9b913654bb89d6c7b4e71a77911b30192051da35384b4d0c6d505b&quot; data-spwidget-type=&quot;OAR&quot; data-spwidget-scope-global data-spwidget-autobind&gt;Request Appointment&lt;/a&gt;&lt;/div&gt;
+&lt;script src=https://widget-cdn.simplepractice.com/assets/integration-1.0.js&gt;&lt;/script&gt;
+&lt;!-- End SimplePractice Appointment-Request Widget Embed Code --&gt;</pre></div>
+      <p style="color:var(--ink-soft);margin-top:14px;font-size:.92rem">Want the brown version? Swap the middle of the <code>&lt;style&gt;</code> line for this:</p>
+      <div class="code-wrap"><button type="button" class="btn btn-light btn-sm copy-btn" data-copy="sp-dark">Copy</button><pre id="sp-dark">.spwidget-button{display:inline-block;padding:18px 35px;color:#FBF7EF;background:#2F241B;border:0;border-radius:15px;font-family:&quot;PT Serif&quot;,Georgia,serif;font-size:16px;font-weight:400;line-height:1;text-decoration:none;transition:background .2s ease}.spwidget-button:hover{background:#45362A;color:#FBF7EF}.spwidget-button:active{color:#FBF7EF !important;box-shadow:none}</pre></div>
+      <p style="margin-top:14px;color:var(--ink-soft);font-size:.92rem">The button text ("Request Appointment") can be changed between the <code>&gt;</code> and <code>&lt;/a&gt;</code>. Test it once on the live page after saving: click it and confirm the SimplePractice request window still opens.</p>
     </div>
   </section>
 
@@ -177,8 +177,8 @@
       <div class="compare" style="margin-top:28px">
         <div class="opt"><h3>1 · Google Business Profile</h3><p style="color:var(--ink-soft)">Claim and verify the listing, choose categories (Counselor, Mental Health Service, Massage Therapist), add services, photos, hours, and the booking link, and post monthly. This is what shows on Maps.</p></div>
         <div class="opt"><h3>2 · On-page basics</h3><p style="color:var(--ink-soft)">One H1 per page, "Service in Wilmington, DE" titles, meta descriptions, alt text, the address in the footer, valid FAQ code, and local-business code. All of it can be done in Squarespace without coding.</p></div>
-        <div class="opt"><h3>3 · Pages people search for</h3><p style="color:var(--ink-soft)">One page each for EMDR, Clinical Hypnosis, Craniosacral Therapy, Postpartum and Perinatal, and Anxiety &amp; OCD. Each needs 600+ words, the city name, an FAQ, and a Book button.</p></div>
-        <div class="opt"><h3>4 · Directories &amp; reviews</h3><p style="color:var(--ink-soft)">Psychology Today, the Postpartum Support International directory, and massage and craniosacral directories. Under the ACA Code of Ethics (C.3.b), counselors don't solicit testimonials from clients, so only massage and Reiki clients are invited to leave reviews.</p></div>
+        <div class="opt"><h3>3 · Pages people search for</h3><p style="color:var(--ink-soft)">One page each for EMDR, Clinical Hypnosis, Ego State Therapy, IFS, Craniosacral Therapy, and Anxiety &amp; OCD. Each needs 600+ words, the city name, an FAQ, and a Book button.</p></div>
+        <div class="opt"><h3>4 · Directories &amp; reviews</h3><p style="color:var(--ink-soft)">Psychology Today, EMDR and IFS directories, and massage and craniosacral directories. Under the ACA Code of Ethics (C.3.b), counselors don't solicit testimonials from clients, so only massage and Reiki clients are invited to leave reviews.</p></div>
       </div>
     </div>
   </section>
@@ -189,12 +189,12 @@
       <h2 style="margin-bottom:28px">Four steps, in order</h2>
       <div class="phases">
         <div class="phase now"><h3>1 · Quick fixes</h3><ul><li>Booking button fix</li><li>Broken links, H1s</li><li>Descriptions, alt text</li><li>FAQ code fix</li><li>Google profile setup</li></ul></div>
-        <div class="phase"><h3>2 · Bodywork pages</h3><ul><li>Massage page rebuild</li><li>New Craniosacral page</li><li>Separate booking services</li><li>Launch posts for the new therapist</li></ul></div>
+        <div class="phase"><h3>2 · Bodywork pages</h3><ul><li>Massage page rebuild</li><li>New Craniosacral page</li><li>Separate booking services</li><li>Launch posts for Cybèle</li></ul></div>
         <div class="phase"><h3>3 · Home &amp; Team</h3><ul><li>Regroup home services</li><li>Team grid</li><li>A profile page for everyone</li><li>Book-with-me buttons</li></ul></div>
         <div class="phase"><h3>4 · Ongoing</h3><ul><li>Specialty SEO pages</li><li>Directory listings</li><li>3 social posts a week</li><li>Monthly Google post</li></ul></div>
       </div>
       <div class="strip" style="margin-top:48px">
-        <div><h3>What we still need from Casey</h3><p>The office street address, the new therapist's name, photo, and training, session lengths and rates for massage and craniosacral, and which SimplePractice and Squarespace plans the practice is on.</p></div>
+        <div><h3>What we still need from Casey</h3><p>Photos and bios for Lizzie and Cybèle, the craniosacral rate and session length, hours, parking and entrance details, the cancellation policy, and which SimplePractice and Squarespace plans the practice is on.</p></div>
         <a class="btn btn-dark" href="https://werth.design/" target="_blank" rel="noopener">Talk with Werth Design</a>
       </div>
     </div>

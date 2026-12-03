@@ -72,7 +72,7 @@
   if (m) {
     var want = decodeURIComponent(m[1].replace(/\+/g, ' ')).toLowerCase();
     [].forEach.call($('f-service').options, function (o) {
-      if (o.value && o.value.toLowerCase().indexOf(want) === 0) o.selected = true;
+      if (o.value && o.value.toLowerCase().indexOf(want) > -1) o.selected = true;
     });
   }
 })();

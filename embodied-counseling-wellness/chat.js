@@ -31,19 +31,16 @@
 
   var KB = [
     { k: ["how do i book", "how can i book", "book a", "book an", "make an appointment", "book", "booking", "schedule", "appointment", "sign up", "get started", "availability", "available", "openings", "start"],
-      a: "You can " + BOOK + " and choose a time yourself. Each service books separately, so pick the one you want (for example Massage or Craniosacral). Not sure which? Ask me to <strong>help you choose</strong>, or send a quick note through the " + CONTACT + ".",
+      a: "<strong>Therapy</strong> is by request: <a href='contact.html?service=Therapy'>request an appointment</a> with your preferred times and clinician, and we'll be in touch. <strong>Massage, craniosacral therapy and Reiki</strong> you can " + BOOK.toLowerCase() + " and choose a time yourself.",
       c: ["Help me choose", "What is craniosacral?", "Contact the office"] },
     { k: ["help me choose", "not sure", "where to start", "which service", "what should i", "recommend", "right for me", "choose"],
       a: "Happy to help. Which feels closer to what you're looking for?",
-      c: ["Talk therapy", "Body-based care", "A calm, restful session", "Pregnancy or postpartum"] },
+      c: ["Talk therapy", "Trauma therapy", "Body-based care", "A calm, restful session"] },
     { k: ["talk therapy", "therapy", "counseling", "counselor", "therapist", "anxiety", "depression", "ocd", "grief", "stress", "relationship"],
-      a: "Our licensed clinicians offer <strong>individual therapy</strong> for adolescents and adults navigating anxiety, OCD, depression, stress, grief and loss, relationship concerns and more. Sessions are in person in North Wilmington or virtual anywhere in Delaware. You can <a href='team.html'>meet the therapists</a> or " + BOOK.toLowerCase() + ". <a href='individual-therapy.html'>More about therapy</a>.",
+      a: "Our licensed clinicians offer <strong>individual therapy</strong> for adolescents and adults navigating anxiety, OCD, depression, stress, grief and loss, relationship concerns and more. Sessions are in person in North Wilmington or virtual anywhere in Delaware. You can <a href='team.html'>meet the therapists</a> or <a href='contact.html?service=Therapy'>request an appointment</a>. <a href='individual-therapy.html'>More about therapy</a>.",
       c: ["Meet the team", "Trauma therapy", "How do I book?"] },
     { k: ["trauma", "!emdr", "!hypnosis", "ptsd", "specialized"],
-      a: "Our <strong>specialized trauma therapy</strong> includes EMDR and Clinical Hypnosis: evidence-based approaches that work at a pace that feels safe. A therapist will talk with you about what fits before starting. <a href='trauma-therapy.html'>Learn more</a>.",
-      c: ["Meet the team", "How do I book?"] },
-    { k: ["pregnancy or postpartum", "!perinatal", "!postpartum", "pregnant", "pregnancy", "birth", "baby", "infant loss", "miscarriage", "new mom", "mother"],
-      a: "Our <strong>perinatal mental health</strong> therapy supports people through pregnancy, birth experiences, pregnancy or infant loss, postpartum adjustment and this whole season of life, in person or virtually in Delaware. <a href='perinatal.html'>Learn more</a>.",
+      a: "Our <strong>specialized, evidence-based trauma therapy</strong> draws on approaches such as EMDR, Ego State Therapy, Clinical Hypnosis, IFS and somatic therapy, always at a pace that feels safe. A therapist will talk with you about what fits before starting. <a href='trauma-therapy.html'>Learn more</a>.",
       c: ["Meet the team", "How do I book?"] },
     { k: ["body-based care", "!massage", "bodywork", "muscle", "tension", "pain", "chronic pain", "fibromyalgia", "migraine", "headache"],
       a: "<strong>Massage therapy</strong> here is gentle and trauma-informed, with pressure and pace you choose. It often supports chronic pain, fibromyalgia, migraines, TBI and stress. If deeper touch feels like too much, <strong>craniosacral therapy</strong> uses very light, still touch and you stay fully clothed. <a href='massage.html#choose'>Compare the two</a>.",
@@ -64,7 +61,7 @@
       a: "Yes. <strong>Therapy</strong> is available virtually anywhere in Delaware as well as in person. Massage, craniosacral therapy and Reiki are in person in North Wilmington.",
       c: ["How do I book?", "Where are you?"] },
     { k: ["where", "location", "located", "address", "directions", "parking", "office", "wilmington"],
-      a: "We're in <strong>North Wilmington, Delaware</strong>. The office can share directions and parking details: " + PHONE + " or info@embodiedcw.com.",
+      a: "We're at <strong>900 Philadelphia Pike, Wilmington, DE 19809</strong>. <a href='https://www.google.com/maps/dir/?api=1&destination=900+Philadelphia+Pike,+Wilmington,+DE+19809' target='_blank' rel='noopener'>Get directions</a>. Questions about parking? Call " + PHONE + ".",
       c: ["How do I book?", "Contact the office"] },
     { k: ["!insurance", "in network", "out of network", "cost", "price", "pricing", "rate", "rates", "fee", "fees", "how much", "pay", "payment", "sliding"],
       a: "<strong>Therapy:</strong> initial evaluation $160, 60 min $140, 45 min $100. We accept BCBS, Highmark Health Options, AmeriHealth Caritas DE, Delaware First Health, Aetna and UnitedHealthcare. <strong>Massage:</strong> $100 for 60 min, $140 for 90 min (self-pay). <strong>Reiki:</strong> $100. We take checks, FSA/HSA and major cards. <a href='faq.html'>All rates &amp; FAQs</a>.",
@@ -72,8 +69,8 @@
     { k: ["teen", "teenager", "adolescent", "child", "kid", "my son", "my daughter", "age"],
       a: "Our therapists work with <strong>adolescents and adults</strong>. A parent or guardian can reach out through the " + CONTACT + " and choose \"My teen\" so the office can match you with the right therapist.",
       c: ["Contact the office", "Meet the team"] },
-    { k: ["meet the team", "team", "who", "provider", "practitioners", "staff", "casey", "megan", "colby", "caitlin", "laura", "jenn"],
-      a: "Our team includes licensed counselors, a massage therapist, a craniosacral therapist and a Reiki practitioner. You can <a href='team.html'>browse the team</a> and filter by service, and each profile has its own Book button.",
+    { k: ["meet the team", "team", "who", "provider", "practitioners", "staff", "casey", "megan", "colby", "lizzie", "cybele", "jenn"],
+      a: "Our team brings together counselors, a massage and craniosacral therapist, and a Reiki practitioner. You can <a href='team.html'>browse the team</a> and filter by service; each card has a request or Book button.",
       c: ["Help me choose", "How do I book?"] },
     { k: ["first session", "what to expect", "first time", "nervous", "first visit"],
       a: "It's natural to feel unsure. Every session at ECW is guided by your comfort and consent: you set the pace, and you can pause or change anything at any time. Your provider will start by asking what you're hoping for. <a href='first-visit.html'>What to expect at your first visit</a>.",
@@ -85,7 +82,7 @@
       a: "I'm an AI assistant <em>concept</em> built by Werth Design for Embodied Counseling &amp; Wellness. I can share general information about services and booking, but I'm not a clinician and I can't give medical or mental-health advice.",
       c: ["Help me choose", "Contact the office"] },
     { k: ["diagnose", "diagnosis", "medication", "meds", "prescribe", "symptoms", "do i have"],
-      a: "I can't give clinical advice or help with diagnosis or medication, but a therapist can talk that through with you privately. Would you like to " + BOOK.toLowerCase() + " or contact the office?",
+      a: "I can't give clinical advice or help with diagnosis or medication, but a therapist can talk that through with you privately. Would you like to <a href='contact.html?service=Therapy'>request an appointment</a> or contact the office?",
       c: ["How do I book?", "Contact the office"] },
     { k: ["hi", "hello", "hey", "good morning", "good afternoon", "good evening"],
       a: "Hi there. What can I help you find today?", c: DEFAULT_CHIPS },
@@ -240,7 +237,7 @@
     if (CRISIS.some(function (k) { return hit(t, k); })) { say(CRISIS_REPLY, ["Contact the office"], "ecw-crisis"); return; }
     // Concrete routing questions answer instantly from the KB; open questions go to the AI when live.
     var it = match(text);
-    if (!AI_LIVE || (it && /^(how do i book|help me choose|talk therapy|body-based care|a calm, restful session|pregnancy or postpartum|contact the office|meet the team)$/i.test(text))) {
+    if (!AI_LIVE || (it && /^(how do i book|help me choose|talk therapy|body-based care|a calm, restful session|trauma therapy|contact the office|meet the team)$/i.test(text))) {
       if (it) say(it.a, it.c || DEFAULT_CHIPS); else say(FALLBACK, DEFAULT_CHIPS);
       return;
     }
