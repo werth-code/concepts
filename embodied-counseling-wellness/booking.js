@@ -9,8 +9,8 @@
   var SERVICES = [
     { id: "therapy", name: "Individual Therapy", group: "Therapy", request: "Therapy", pros: ["casey", "megan", "colby", "lizzie"], virtual: true, opts: THERAPY_OPTS },
     { id: "trauma", name: "Specialized Trauma Therapy", group: "Therapy", request: "Trauma", pros: ["casey", "megan", "colby"], virtual: true, opts: THERAPY_OPTS },
-    { id: "massage", name: "Massage Therapy", group: "Body & energy", pros: ["cybele"], opts: [{ l: "60 minutes", p: 100 }, { l: "90 minutes", p: 140 }] },
-    { id: "cst", name: "Craniosacral Therapy", group: "Body & energy", pros: ["cybele"], opts: [{ l: "Craniosacral session", p: null }] },
+    { id: "massage", name: "Massage Therapy", group: "Body & energy", pros: ["cybele"], opts: [{ l: "30 minutes", p: 60 }, { l: "60 minutes", p: 100 }, { l: "90 minutes", p: 140 }] },
+    { id: "cst", name: "Craniosacral Therapy", group: "Body & energy", pros: ["cybele"], opts: [{ l: "60 minutes", p: 110 }] },
     { id: "reiki", name: "Reiki", group: "Body & energy", pros: ["jenn"], opts: [{ l: "45–60 minutes", p: 100 }] }
   ];
   var PROS = {

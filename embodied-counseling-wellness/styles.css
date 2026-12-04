@@ -602,3 +602,22 @@ textarea::placeholder{color:#A89C90}
 .code-wrap pre{margin-top:0;white-space:pre-wrap;word-break:break-all;padding-right:120px}
 .copy-btn{position:absolute;top:10px;right:10px}
 @media (max-width:720px){.code-wrap pre{padding-right:20px;padding-top:56px}}
+
+/* ---------- Casey's round 2 ---------- */
+/* Lists flow in balanced columns, so a long item never leaves a gap beside a short one */
+.ticks{display:block;columns:2 230px;column-gap:32px}
+.ticks li{break-inside:avoid;margin-bottom:10px}
+.two-col .ticks{columns:1}
+/* Every headshot is a true circle, whatever the photo's shape */
+img.avatar{aspect-ratio:1/1;flex:none;object-fit:cover}
+.person .top img.avatar,.person .top .avatar{width:72px;height:72px;flex:none}
+/* Team card: name, credential, pronouns on their own lines */
+.person .cred{font-size:.9rem;font-weight:700;color:var(--ink);margin-top:4px;line-height:1.35}
+.pron{font-size:.88rem;color:var(--ink-soft);margin-top:2px}
+.profile-hero .cred{font-weight:700;color:var(--ink);margin-top:10px}
+.profile-hero .pron{margin-top:4px}
+/* New-client directions */
+.visit{display:grid;gap:4px;margin-top:14px}
+.visit dt{font-weight:700;font-size:.95rem;margin-top:8px}
+.visit dd{color:var(--ink-soft);font-size:.95rem}
+.person .top>a,.mini-pro>a,.top>a{flex:none;display:block;line-height:0}
