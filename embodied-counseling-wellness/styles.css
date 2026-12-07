@@ -120,7 +120,7 @@ summary{cursor:pointer;font-family:var(--disp);font-size:1.2rem;list-style:none;
 summary::after{content:"+";font-family:var(--body);color:var(--ink-soft)}
 details[open] summary::after{content:"–"}
 details p{margin-top:10px;color:var(--ink-soft);max-width:760px}
-blockquote{font-family:var(--disp);font-size:clamp(1.4rem,2.6vw,1.9rem);line-height:1.35;max-width:760px;margin:0 auto}
+blockquote{font-family:var(--disp);font-size:clamp(1.4rem,2.6vw,1.9rem);line-height:1.35;max-width:760px;margin:0 auto;text-wrap:balance}
 blockquote cite{display:block;margin-top:14px;font-family:var(--body);font-style:normal;font-size:1rem;color:var(--ink-soft)}
 
 /* footer */
@@ -318,6 +318,8 @@ img.avatar.lg{aspect-ratio:4/5;border-radius:20px;height:auto;object-position:50
 .side-card h3{font-size:1.2rem;margin-bottom:10px}
 .side-card ul{padding-left:18px;display:grid;gap:6px;font-size:.96rem}
 .side-card+.side-card{margin-top:20px}
+.two-col>.side-card{height:100%}
+.two-col>.side-card+.side-card{margin-top:0}
 .faq-group{margin-top:44px}
 .faq-group h2{font-size:1.6rem;margin-bottom:6px}
 .job{background:#fff;border:1px solid var(--line);border-radius:24px;padding:34px;margin-top:28px}
@@ -538,7 +540,7 @@ dialog.bk[open]{display:flex;animation:bkIn .3s cubic-bezier(.2,.7,.2,1) both}
 .c-head .lead{margin-top:12px}
 .contact-card{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);background:#fff;border:1px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:0 34px 70px -44px rgba(47,36,27,.5)}
 .cc-side{background:var(--brown);color:#E9E0D3;padding:28px;display:flex;flex-direction:column;gap:26px}
-.cc-side img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:18px}
+.cc-side img{width:100%;aspect-ratio:6/5;object-fit:cover;object-position:50% 37%;border-radius:18px}
 .cc-title{font-size:1.35rem;color:#fff;margin-bottom:14px}
 .cc-list{list-style:none;display:grid;gap:16px}
 .cc-list li{display:flex;gap:14px;align-items:center}
@@ -567,7 +569,7 @@ textarea::placeholder{color:#A89C90}
 @media (max-width:900px){
   .contact-card{grid-template-columns:1fr}
   .cc-main{order:-1;padding:32px 28px}
-  .cc-side img{aspect-ratio:16/7}
+  .cc-side img{max-width:420px}
 }
 @media (max-width:720px){
   .cc-main{padding:26px 18px}
@@ -578,7 +580,7 @@ textarea::placeholder{color:#A89C90}
 /* ---------- Casey's round 1 edits ---------- */
 .subhead{font-family:var(--disp);font-size:clamp(1.2rem,2vw,1.5rem);color:var(--ink-soft);margin-top:8px}
 .group-2 .cards{grid-template-columns:repeat(2,1fr)}
-.group-2 .card>img{aspect-ratio:16/8}
+.group-2 .card>img{aspect-ratio:16/9}
 .avatar-init{font-family:var(--disp);color:var(--ink);background:var(--sand-2);display:grid;place-items:center;letter-spacing:.02em}
 .avatar-stack .avatar-init{width:68px;height:68px;border-radius:50%;border:3px solid #fff;margin-left:-14px;font-size:1.2rem}
 .soon{font-size:.85rem;color:var(--ink-soft);font-style:italic}
