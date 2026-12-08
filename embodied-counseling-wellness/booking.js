@@ -15,7 +15,7 @@
   ];
   var PROS = {
     casey: { n: "Casey Obstfeld, LPCMH", f: "Casey", img: "p-casey.webp" },
-    megan: { n: "Megan Pennington, MA", f: "Megan", img: "p-megan.webp" },
+    megan: { n: "Megan Pennington, M.A.", f: "Megan", img: "p-megan.webp" },
     colby: { n: "Colby Ball, LACMH", f: "Colby", img: "p-colby.webp" },
     lizzie: { n: "Lizzie Brown", f: "Lizzie", img: "", ini: "LB" },
     cybele: { n: "Cybèle Brenner-West", f: "Cybèle", img: "", ini: "CW" },

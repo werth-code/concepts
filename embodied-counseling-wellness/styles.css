@@ -551,11 +551,7 @@ dialog.bk[open]{display:flex;animation:bkIn .3s cubic-bezier(.2,.7,.2,1) both}
 .cc-list a:hover{border-color:#fff}
 .cc-ico{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;flex:none;color:#F3D9A4}
 .cc-side .placeholder{background:rgba(243,217,164,.14);border-color:rgba(243,217,164,.5);color:#F1E9DD}
-.cc-book{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:16px;margin-top:auto}
-.cc-book span:not(.cc-ico){font-size:.92rem;line-height:1.45}
-.cc-book strong{color:#fff;font-weight:700}
-.cc-book .btn{grid-column:1 / -1;justify-self:start;margin-top:6px}
-.cc-crisis{font-size:.82rem;color:#BFB3A3}
+.cc-crisis{font-size:.82rem;color:#BFB3A3;margin-top:auto}
 .cc-crisis a{color:#fff;font-weight:700}
 .cc-main{padding:40px 44px}
 .cc-main .form-card{border:0;box-shadow:none;padding:0;border-radius:0;background:transparent}
@@ -639,3 +635,29 @@ img.avatar{aspect-ratio:1/1;flex:none;object-fit:cover}
 .topic-body .side-card+.side-card{margin-top:16px}
 .topic-body.prose p+p,.topic-body p+p{margin-top:12px}
 @media (max-width:820px){.topic{grid-template-columns:1fr;gap:14px;padding:36px 0}}
+
+/* ---------- team cards: one item per line, rows lined up across each pair ---------- */
+.role{display:block}
+.team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.person .top{align-items:flex-start}
+.person .top img.avatar,.person .top .avatar{width:84px;height:84px}
+@supports (grid-template-rows:subgrid){.person{display:grid;grid-template-rows:subgrid;grid-row:span 4;row-gap:12px}}
+.person .facts{align-content:flex-start}
+.person .row{align-self:end}
+.person-wide{grid-column:1 / -1;grid-row:auto;grid-template-rows:none;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:12px 40px;align-items:start}
+.person-wide .bio{grid-column:2;grid-row:1 / span 2}
+.person-wide .bio p+p{margin-top:10px}
+.person-wide .row{grid-column:1;margin-top:0;align-self:start}
+.person[hidden]{display:none}
+@media (max-width:820px){
+  .team-grid{grid-template-columns:minmax(0,1fr)}
+  .person-wide{display:flex}
+}
+/* provider cards on service pages */
+.mini-pro{align-items:stretch}
+.mini-pro>.avatar,.mini-pro>a{align-self:flex-start}
+.mini-pro>div{display:flex;flex-direction:column;flex:1;min-width:0}
+.mini-pro .row{margin-top:auto}
+@media (min-width:760px){.mini-pro-wide{grid-column:span 2}}
+/* contact: show the whole photo beside the form */
+@media (min-width:901px){.cc-side img{aspect-ratio:1100/1344;object-position:50% 50%}}
