@@ -18,7 +18,7 @@
     megan: { n: "Megan Pennington, M.A.", f: "Megan", img: "p-megan.webp" },
     colby: { n: "Colby Ball, LACMH", f: "Colby", img: "p-colby.webp" },
     lizzie: { n: "Lizzie Brown", f: "Lizzie", img: "", ini: "LB" },
-    cybele: { n: "Cybèle Brenner-West", f: "Cybèle", img: "", ini: "CW" },
+    cybele: { n: "Cybèle Brenner-West, LMT", f: "Cybèle", img: "", ini: "CW" },
     jenn: { n: "Jenn Demers", f: "Jenn", img: "p-jenn.webp" }
   };
   var TIMES = ["9:00 AM", "10:00 AM", "11:30 AM", "1:00 PM", "2:30 PM", "4:00 PM", "5:30 PM", "6:30 PM"];
