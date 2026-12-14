@@ -29,7 +29,7 @@
   <link rel="apple-touch-icon" href="assets/mark.png" />
   <link rel="stylesheet" href="styles.css" />
   <script>document.documentElement.classList.add('js')</script>
-  <!-- Local business data Google reads. Hours get added once confirmed. -->
+  <!-- Local business data Google reads. -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -42,6 +42,10 @@
     "email": "info@embodiedcw.com",
     "address": {"@type": "PostalAddress", "streetAddress": "900 Philadelphia Pike", "addressLocality": "Wilmington", "addressRegion": "DE", "postalCode": "19809", "addressCountry": "US"},
     "areaServed": "Delaware",
+    "openingHoursSpecification": [
+      {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "09:00", "closes": "20:00"},
+      {"@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "09:00", "closes": "16:00"}
+    ],
     "sameAs": ["https://www.instagram.com/embodiedcw/"],
     "makesOffer": [
       {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Individual Therapy"}},
@@ -189,7 +193,7 @@
         <p style="margin-top:18px">900 Philadelphia Pike<br />Wilmington, DE 19809<br />
           Phone <a class="link" href="tel:+13027971233">302-797-1233</a> · Fax 302-416-5793<br />
           <a class="link" href="mailto:info@embodiedcw.com">info@embodiedcw.com</a></p>
-        <p style="margin-top:12px;color:var(--ink-soft)"><span class="placeholder">Hours: Mon–Fri …</span></p>
+        <p style="margin-top:12px;color:var(--ink-soft)">Monday–Thursday 9am–8pm<br />Friday 9am–4pm<br />Saturday by appointment only</p>
         <div class="actions" style="margin-top:24px"><a class="btn btn-dark" href="contact.html">Contact us</a><a class="btn btn-line" href="https://www.google.com/maps/dir/?api=1&amp;destination=900+Philadelphia+Pike,+Wilmington,+DE+19809" target="_blank" rel="noopener">Get directions</a></div>
         <p class="note" data-n="5"><span><b>Name, address, and phone, the same everywhere.</b> The live site has no street address on any page; here it's in this section, the footer, and the data Google reads. Google uses it to match the site to the Maps listing, so this is the biggest local SEO fix.</span></p>
       </div>
@@ -213,7 +217,7 @@
       <div><h4>Therapy</h4><ul><li><a href="individual-therapy.html">Individual Therapy</a></li><li><a href="trauma-therapy.html">Specialized Trauma Therapy</a></li></ul></div>
       <div><h4>Body &amp; energy</h4><ul><li><a href="massage.html">Massage Therapy</a></li><li><a href="craniosacral.html">Craniosacral Therapy</a></li><li><a href="reiki.html">Reiki &amp; Energy Healing</a></li></ul></div>
       <div><h4>Practice</h4><ul><li><a href="team.html">Our team</a></li><li><a href="first-visit.html">New clients</a></li><li><a href="faq.html">FAQ &amp; rates</a></li><li><a href="faq.html#good-faith-estimate">Good Faith Estimate</a></li><li><a href="careers.html">Careers</a></li><li><a href="https://embodiedcw.clientsecure.me">Client portal</a></li></ul></div>
-      <div><h4>Contact</h4><ul class="foot-contact"><li><a href="tel:+13027971233">302-797-1233</a></li><li><a href="mailto:info@embodiedcw.com">info@embodiedcw.com</a></li><li>900 Philadelphia Pike<br />Wilmington, DE 19809</li><li><a href="https://www.instagram.com/embodiedcw/">Instagram</a></li></ul></div>
+      <div><h4>Contact</h4><ul class="foot-contact"><li><a href="tel:+13027971233">302-797-1233</a></li><li><a href="mailto:info@embodiedcw.com">info@embodiedcw.com</a></li><li>900 Philadelphia Pike<br />Wilmington, DE 19809</li><li>Mon–Thu 9am–8pm<br />Fri 9am–4pm · Sat by appointment</li><li><a href="https://www.instagram.com/embodiedcw/">Instagram</a></li></ul></div>
     </div>
     <div class="foot-help"><strong>Need help now?</strong> Call or text <a href="tel:988">988</a> (Suicide &amp; Crisis Lifeline) <span aria-hidden="true">·</span> Emergency: 911</div>
     <div class="fine"><span>© Embodied Counseling &amp; Wellness · North Wilmington, DE</span><span>Concept mockup by Werth Design · werth.design</span></div>
