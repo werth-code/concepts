@@ -7,7 +7,7 @@
   var THERAPY_OPTS = [{ l: "Initial evaluation (new clients)", p: 160 }, { l: "60-minute session", p: 140 }, { l: "45-minute session", p: 100 }];
   // Therapy is by request (waitlist): those choices go to the contact form with the clinician prefilled.
   var SERVICES = [
-    { id: "therapy", name: "Individual Therapy", group: "Therapy", request: "Therapy", pros: ["casey", "megan", "colby", "lizzie"], virtual: true, opts: THERAPY_OPTS },
+    { id: "therapy", name: "Individual Therapy", group: "Therapy", request: "Therapy", pros: ["casey", "megan", "colby", "lizzie", "caitlin"], virtual: true, opts: THERAPY_OPTS },
     { id: "trauma", name: "Specialized Trauma Therapy", group: "Therapy", request: "Trauma", pros: ["casey", "megan", "colby"], virtual: true, opts: THERAPY_OPTS },
     { id: "massage", name: "Massage Therapy", group: "Body & energy", pros: ["cybele"], opts: [{ l: "30 minutes", p: 60 }, { l: "60 minutes", p: 100 }, { l: "90 minutes", p: 140 }] },
     { id: "cst", name: "Craniosacral Therapy", group: "Body & energy", pros: ["cybele"], opts: [{ l: "60 minutes", p: 110 }] },
@@ -18,6 +18,7 @@
     megan: { n: "Megan Pennington, M.A.", f: "Megan", img: "p-megan.webp" },
     colby: { n: "Colby Ball, LACMH", f: "Colby", img: "p-colby.webp" },
     lizzie: { n: "Lizzie Brown", f: "Lizzie", img: "", ini: "LB" },
+    caitlin: { n: "Caitlin Harrison, LPCMH", f: "Caitlin", img: "p-caitlin.webp" },
     cybele: { n: "Cybèle Brenner-West, LMT", f: "Cybèle", img: "", ini: "CW" },
     jenn: { n: "Jenn Demers", f: "Jenn", img: "p-jenn.webp" }
   };

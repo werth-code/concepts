@@ -69,7 +69,7 @@
     { k: ["teen", "teenager", "adolescent", "child", "kid", "my son", "my daughter", "age"],
       a: "Our therapists work with <strong>adolescents and adults</strong>. A parent or guardian can reach out through the " + CONTACT + " and choose \"My teen\" so the office can match you with the right therapist.",
       c: ["Contact the office", "Meet the team"] },
-    { k: ["meet the team", "team", "who", "provider", "practitioners", "staff", "casey", "megan", "colby", "lizzie", "cybele", "jenn"],
+    { k: ["meet the team", "team", "who", "provider", "practitioners", "staff", "casey", "megan", "colby", "lizzie", "caitlin", "cybele", "jenn"],
       a: "Our team brings together counselors, a massage and craniosacral therapist, and a Reiki practitioner. You can <a href='team.html'>browse the team</a> and filter by service; each card has a request or Book button.",
       c: ["Help me choose", "How do I book?"] },
     { k: ["first session", "what to expect", "first time", "nervous", "first visit"],
