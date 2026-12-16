@@ -23,7 +23,7 @@
   var PHONE = "<a href='tel:+13027971233'>302-797-1233</a>";
 
   var GREETING = "Hi, I'm the <strong>Embodied</strong> assistant. I can explain our services, help you choose where to start, or point you to booking. Please don't share health details here.";
-  var DEFAULT_CHIPS = ["Help me choose", "How do I book?", "What is craniosacral?", "Do you offer virtual?"];
+  var DEFAULT_CHIPS = ["Help me choose", "How do I book?", "What is Reiki?", "Do you offer virtual?"];
   var FALLBACK = "I may not have that one. I can help with <strong>services</strong>, <strong>choosing where to start</strong>, <strong>booking</strong>, or <strong>contacting the office</strong>. For anything specific, the office is happy to help at " + PHONE + " or via the " + CONTACT + ".";
 
   var CRISIS = ["suicide", "suicidal", "kill myself", "end my life", "want to die", "self harm", "self-harm", "hurt myself", "harm myself", "cut myself", "overdose", "not safe", "unsafe at home", "emergency", "in crisis", "crisis"];
@@ -31,49 +31,44 @@
 
   var KB = [
     { k: ["how do i book", "how can i book", "book a", "book an", "make an appointment", "book", "booking", "schedule", "appointment", "sign up", "get started", "availability", "available", "openings", "start"],
-      a: "<strong>Therapy</strong> is by request: <a href='contact.html?service=Therapy'>request an appointment</a> with your preferred times and clinician, and we'll be in touch. <strong>Massage, craniosacral therapy and Reiki</strong> you can " + BOOK.toLowerCase() + " and choose a time yourself.",
-      c: ["Help me choose", "What is craniosacral?", "Contact the office"] },
+      a: "<strong>Therapy</strong> is by request: <a href='contact.html?service=Therapy'>request an appointment</a> with your preferred times and clinician, and we'll be in touch. <strong>Reiki</strong> you can " + BOOK.toLowerCase() + " and choose a time yourself.",
+      c: ["Help me choose", "What is Reiki?", "Contact the office"] },
     { k: ["help me choose", "not sure", "where to start", "which service", "what should i", "recommend", "right for me", "choose"],
       a: "Happy to help. Which feels closer to what you're looking for?",
-      c: ["Talk therapy", "Trauma therapy", "Body-based care", "A calm, restful session"] },
+      c: ["Talk therapy", "Trauma therapy", "A calm, restful session"] },
     { k: ["talk therapy", "therapy", "counseling", "counselor", "therapist", "anxiety", "depression", "ocd", "grief", "stress", "relationship"],
       a: "Our licensed clinicians offer <strong>individual therapy</strong> for adolescents and adults navigating anxiety, OCD, depression, stress, grief and loss, relationship concerns and more. Sessions are in person in North Wilmington or virtual anywhere in Delaware. You can <a href='team.html'>meet the therapists</a> or <a href='contact.html?service=Therapy'>request an appointment</a>. <a href='individual-therapy.html'>More about therapy</a>.",
       c: ["Meet the team", "Trauma therapy", "How do I book?"] },
     { k: ["trauma", "!emdr", "!hypnosis", "ptsd", "specialized"],
       a: "Our <strong>specialized, evidence-based trauma therapy</strong> draws on approaches such as EMDR, Ego State Therapy, Clinical Hypnosis, IFS and somatic therapy, always at a pace that feels safe. A therapist will talk with you about what fits before starting. <a href='trauma-therapy.html'>Learn more</a>.",
       c: ["Meet the team", "How do I book?"] },
-    { k: ["body-based care", "!massage", "bodywork", "muscle", "tension", "pain", "chronic pain", "fibromyalgia", "migraine", "headache"],
-      a: "<strong>Massage therapy</strong> here is gentle and trauma-informed, with pressure and pace you choose. It often supports chronic pain, fibromyalgia, migraines, TBI and stress. If deeper touch feels like too much, <strong>craniosacral therapy</strong> uses very light, still touch and you stay fully clothed. <a href='massage.html#choose'>Compare the two</a>.",
-      c: ["What is craniosacral?", "How do I book?", "What do I wear?"] },
-    { k: ["!craniosacral", "!cranio", "!cst", "light touch", "gentle touch"],
-      a: "<strong>Craniosacral therapy</strong> uses very light, still touch, mostly at the head, spine and sacrum, to help the nervous system settle. You stay fully clothed. Many people find it deeply calming, especially if regular massage feels like too much. <a href='craniosacral.html'>Learn more</a>.",
-      c: ["Massage vs craniosacral", "How do I book?"] },
-    { k: ["massage vs craniosacral", "difference", "compare", "vs", "versus"],
-      a: "<strong>Massage</strong> is hands-on muscle work at a pressure you choose, and you're draped with a sheet. <strong>Craniosacral</strong> is light, still touch while you're fully clothed, and it focuses on calming the nervous system. Both are consent-led, and you can pause anytime.",
+    // Massage and craniosacral are paused (Dec 16, 2026) until a new massage therapist joins.
+    { k: ["!massage", "!craniosacral", "!cranio", "!cst", "body-based care", "bodywork", "massage vs craniosacral"],
+      a: "We're not offering <strong>massage</strong> or <strong>craniosacral therapy</strong> right now. For a calm, restful session, <strong>Reiki</strong> is gentle and touch-free. <a href='reiki.html'>Learn about Reiki</a>, or " + PHONE + " if you have questions.",
+      c: ["What is Reiki?", "Help me choose", "Contact the office"] },
+    { k: ["a calm restful session", "what is reiki", "calm", "restful", "relax", "relaxation", "!reiki", "energy", "chakra", "touch free", "touch-free"],
+      a: "<strong>Reiki</strong> is a gentle, touch-free practice: the practitioner's hands stay just above the body. Sessions are 45–60 minutes and $100. <a href='reiki.html'>Learn more</a>.",
       c: ["How do I book?", "What do I wear?"] },
-    { k: ["a calm restful session", "calm", "restful", "relax", "relaxation", "!reiki", "energy", "chakra", "touch free", "touch-free"],
-      a: "<strong>Reiki</strong> is a gentle, touch-free practice: the practitioner's hands stay just above the body. Sessions are 45–60 minutes and $100. <a href='reiki.html'>Learn more</a>. Craniosacral therapy is another calming option if you'd like light touch.",
-      c: ["How do I book?", "What is craniosacral?"] },
     { k: ["wear", "clothes", "clothing", "undress", "dressed"],
-      a: "For <strong>massage</strong>, undress only to your comfort level; you're covered by a sheet throughout. For <strong>craniosacral</strong> and <strong>Reiki</strong>, wear comfortable clothes; you stay fully clothed.",
+      a: "For <strong>Reiki</strong>, wear comfortable, loose clothes; you stay fully clothed and it's completely touch-free. For therapy, come as you are.",
       c: ["How do I book?"] },
     { k: ["!virtual", "online", "!telehealth", "!zoom", "video", "remote", "over zoom", "online therapy", "virtual therapy", "therapy online", "from home"],
-      a: "Yes. <strong>Therapy</strong> is available virtually anywhere in Delaware as well as in person. Massage, craniosacral therapy and Reiki are in person in North Wilmington.",
+      a: "Yes. <strong>Therapy</strong> is available virtually anywhere in Delaware as well as in person. Reiki is in person in North Wilmington.",
       c: ["How do I book?", "Where are you?"] },
     { k: ["!hours", "office hours", "what time", "when are you open", "are you open", "opening", "open on", "saturday", "weekend", "evening", "evenings", "friday"],
       a: "Our hours are <strong>Monday–Thursday 9am–8pm</strong> and <strong>Friday 9am–4pm</strong>. <strong>Saturdays are by appointment only.</strong> <a href='contact.html'>Get in touch</a> to find a time that works.",
       c: ["How do I book?", "Contact the office"] },
     { k: ["where", "location", "located", "address", "directions", "parking", "office", "wilmington"],
-      a: "We're at <strong>900 Philadelphia Pike, Wilmington, DE 19809</strong>. <a href='https://www.google.com/maps/dir/?api=1&destination=900+Philadelphia+Pike,+Wilmington,+DE+19809' target='_blank' rel='noopener'>Get directions</a>. Counseling clients park in the smaller lot and use the front door facing Philadelphia Pike; bodywork and Reiki clients park in the larger lot and use the side entrance. <a href='first-visit.html'>New client details</a>.",
+      a: "We're at <strong>900 Philadelphia Pike, Wilmington, DE 19809</strong>. <a href='https://www.google.com/maps/dir/?api=1&destination=900+Philadelphia+Pike,+Wilmington,+DE+19809' target='_blank' rel='noopener'>Get directions</a>. Counseling clients park in the smaller lot and use the front door facing Philadelphia Pike; Reiki clients park in the larger lot and use the side entrance. <a href='first-visit.html'>New client details</a>.",
       c: ["How do I book?", "Contact the office"] },
     { k: ["!insurance", "in network", "out of network", "cost", "price", "pricing", "rate", "rates", "fee", "fees", "how much", "pay", "payment", "sliding"],
-      a: "<strong>Therapy:</strong> initial evaluation $160, 60 min $140, 45 min $100. We accept BCBS, Highmark Health Options, AmeriHealth Caritas DE, Delaware First Health, Aetna and UnitedHealthcare. <strong>Massage:</strong> $60 for 30 min, $100 for 60 min, $140 for 90 min (usually self-pay; Aetna and UnitedHealthcare sometimes cover it with a doctor's referral). <strong>Craniosacral:</strong> $110 for 60 min (not covered by insurance). <strong>Reiki:</strong> $100. We take checks, FSA/HSA and major cards. <a href='faq.html'>All rates &amp; FAQs</a>.",
+      a: "<strong>Therapy:</strong> initial evaluation $160, 60 min $140, 45 min $100. We accept BCBS, Highmark Health Options, AmeriHealth Caritas DE, Delaware First Health, Aetna and UnitedHealthcare. <strong>Reiki:</strong> $100 for 45–60 min. We take checks, FSA/HSA and major cards. <a href='faq.html'>All rates &amp; FAQs</a>.",
       c: ["Contact the office", "How do I book?"] },
     { k: ["teen", "teenager", "adolescent", "child", "kid", "my son", "my daughter", "age"],
       a: "Our therapists work with <strong>adolescents and adults</strong>. A parent or guardian can reach out through the " + CONTACT + " and choose \"My teen\" so the office can match you with the right therapist.",
       c: ["Contact the office", "Meet the team"] },
-    { k: ["meet the team", "team", "who", "provider", "practitioners", "staff", "casey", "megan", "colby", "lizzie", "caitlin", "cybele", "jenn"],
-      a: "Our team brings together counselors, a massage and craniosacral therapist, and a Reiki practitioner. You can <a href='team.html'>browse the team</a> and filter by service; each card has a request or Book button.",
+    { k: ["meet the team", "team", "who", "provider", "practitioners", "staff", "casey", "megan", "colby", "lizzie", "caitlin", "jenn"],
+      a: "Our team brings together licensed counselors and a Reiki practitioner. You can <a href='team.html'>browse the team</a> and filter by service; each card has a request or Book button.",
       c: ["Help me choose", "How do I book?"] },
     { k: ["first session", "what to expect", "first time", "nervous", "first visit"],
       a: "It's natural to feel unsure. Every session at ECW is guided by your comfort and consent: you set the pace, and you can pause or change anything at any time. Your provider will start by asking what you're hoping for. <a href='first-visit.html'>What to expect as a new client</a>.",
@@ -193,8 +188,6 @@
   function hit(t, k) { return k.indexOf(" ") > -1 || k.indexOf("-") > -1 ? t.indexOf(k) > -1 : t.indexOf(" " + k + " ") > -1; }
   function match(text) {
     var t = norm(text), best = null, score = 0;
-    // Asking about massage AND craniosacral together = the comparison answer.
-    if (hit(t, "massage") && (hit(t, "craniosacral") || hit(t, "cranio") || hit(t, "cst"))) return KB.filter(function (it) { return it.k[0] === "massage vs craniosacral"; })[0];
     KB.forEach(function (it) {
       var s = 0;
       it.k.forEach(function (k) {
@@ -240,7 +233,7 @@
     if (CRISIS.some(function (k) { return hit(t, k); })) { say(CRISIS_REPLY, ["Contact the office"], "ecw-crisis"); return; }
     // Concrete routing questions answer instantly from the KB; open questions go to the AI when live.
     var it = match(text);
-    if (!AI_LIVE || (it && /^(how do i book|help me choose|talk therapy|body-based care|a calm, restful session|trauma therapy|contact the office|meet the team)$/i.test(text))) {
+    if (!AI_LIVE || (it && /^(how do i book|help me choose|talk therapy|a calm, restful session|trauma therapy|contact the office|meet the team)$/i.test(text))) {
       if (it) say(it.a, it.c || DEFAULT_CHIPS); else say(FALLBACK, DEFAULT_CHIPS);
       return;
     }
